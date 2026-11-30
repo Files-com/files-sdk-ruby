@@ -236,7 +236,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: event_target_ids must be an Array") if !params[:event_target_ids].nil? and !params[:event_target_ids].is_a?(Array)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/event_subscriptions/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("EventSubscription") }
+      response, options = Api.send_request("/event_subscriptions/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("EventSubscription") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -256,7 +256,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/event_subscriptions/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/event_subscriptions/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

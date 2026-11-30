@@ -190,7 +190,7 @@ module Files
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
       raise MissingParameterError.new("Parameter missing: node_id") if params[:node_id].nil?
 
-      response, options = Api.send_request("/automation_runs/#{@attributes[:id]}/rerun", :post, params, @options)
+      response, options = Api.send_request("/automation_runs/#{params[:id]}/rerun", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -209,7 +209,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/automation_runs/#{@attributes[:id]}/cancel", :post, params, @options)
+      response, options = Api.send_request("/automation_runs/#{params[:id]}/cancel", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

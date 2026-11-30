@@ -260,7 +260,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/remote_mount_backends/#{@attributes[:id]}/reset_status", :post, params, @options)
+      response, options = Api.send_request("/remote_mount_backends/#{params[:id]}/reset_status", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -301,7 +301,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: remote_server_id must be an Integer") if !params[:remote_server_id].nil? and !params[:remote_server_id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/remote_mount_backends/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("RemoteMountBackend") }
+      response, options = Api.send_request("/remote_mount_backends/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("RemoteMountBackend") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -321,7 +321,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/remote_mount_backends/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/remote_mount_backends/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

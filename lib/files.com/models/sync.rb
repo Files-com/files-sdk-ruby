@@ -459,7 +459,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/syncs/#{@attributes[:id]}/manual_run", :post, params, @options)
+      response, options = Api.send_request("/syncs/#{params[:id]}/manual_run", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -478,7 +478,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/syncs/#{@attributes[:id]}/dry_run", :post, params, @options)
+      response, options = Api.send_request("/syncs/#{params[:id]}/dry_run", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -545,7 +545,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: always_write_trigger_file must be a single value, not #{params[:always_write_trigger_file].class}") if [ Array, Hash ].any? { |klass| params[:always_write_trigger_file].is_a?(klass) }
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/syncs/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("Sync") }
+      response, options = Api.send_request("/syncs/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("Sync") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -565,7 +565,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/syncs/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/syncs/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

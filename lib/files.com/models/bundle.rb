@@ -758,7 +758,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: recipients must be an Array") if !params[:recipients].nil? and !params[:recipients].is_a?(Array)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/bundles/#{@attributes[:id]}/share", :post, params, @options)
+      response, options = Api.send_request("/bundles/#{params[:id]}/share", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -840,7 +840,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/bundles/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("Bundle") }
+      response, options = Api.send_request("/bundles/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("Bundle") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -866,7 +866,7 @@ module Files
       raise MissingParameterError.new("Parameter missing: path") if params[:path].nil?
       raise MissingParameterError.new("Parameter missing: recursive") if params[:recursive].nil?
 
-      response, options = Api.send_request("/bundles/#{@attributes[:id]}/paths/#{@attributes[:path]}", :patch, params, @options)
+      response, options = Api.send_request("/bundles/#{params[:id]}/paths/#{params[:path]}", :patch, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -885,7 +885,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/bundles/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/bundles/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

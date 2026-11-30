@@ -420,7 +420,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/expectations/#{@attributes[:id]}/trigger_evaluation", :post, params, @options)
+      response, options = Api.send_request("/expectations/#{params[:id]}/trigger_evaluation", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -485,7 +485,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/expectations/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("Expectation") }
+      response, options = Api.send_request("/expectations/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("Expectation") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -505,7 +505,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/expectations/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/expectations/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

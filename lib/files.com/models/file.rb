@@ -1837,7 +1837,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: with_direct_connection_info must be a single value, not #{params[:with_direct_connection_info].class}") if [ Array, Hash ].any? { |klass| params[:with_direct_connection_info].is_a?(klass) }
       raise MissingParameterError.new("Parameter missing: path") if params[:path].nil?
 
-      response, options = Api.send_request("/files/#{@attributes[:path]}", :get, params, @options)
+      response, options = Api.send_request("/files/#{params[:path]}", :get, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -1862,7 +1862,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: priority_color must be an String") if !params[:priority_color].nil? and !params[:priority_color].is_a?(String)
       raise MissingParameterError.new("Parameter missing: path") if params[:path].nil?
 
-      response, options = Api.send_request("/files/#{@attributes[:path]}", :patch, params, @options) { |reply| reply.require_object("File") }
+      response, options = Api.send_request("/files/#{params[:path]}", :patch, params, @options) { |reply| reply.require_object("File") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -1884,7 +1884,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: recursive must be a single value, not #{params[:recursive].class}") if [ Array, Hash ].any? { |klass| params[:recursive].is_a?(klass) }
       raise MissingParameterError.new("Parameter missing: path") if params[:path].nil?
 
-      response, options = Api.send_request("/files/#{@attributes[:path]}", :delete, params, @options)
+      response, options = Api.send_request("/files/#{params[:path]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -1913,7 +1913,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: path must be an String") if !params[:path].nil? and !params[:path].is_a?(String)
       raise MissingParameterError.new("Parameter missing: path") if params[:path].nil?
 
-      response, options = Api.send_request("/file_actions/zip_list/#{@attributes[:path]}", :get, params, @options)
+      response, options = Api.send_request("/file_actions/zip_list/#{params[:path]}", :get, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -1971,7 +1971,7 @@ module Files
       raise MissingParameterError.new("Parameter missing: path") if params[:path].nil?
       raise MissingParameterError.new("Parameter missing: destination") if params[:destination].nil?
 
-      response, options = Api.send_request("/file_actions/gpg_encrypt/#{@attributes[:path]}", :post, params, @options)
+      response, options = Api.send_request("/file_actions/gpg_encrypt/#{params[:path]}", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -2003,7 +2003,7 @@ module Files
       raise MissingParameterError.new("Parameter missing: path") if params[:path].nil?
       raise MissingParameterError.new("Parameter missing: destination") if params[:destination].nil?
 
-      response, options = Api.send_request("/file_actions/gpg_decrypt/#{@attributes[:path]}", :post, params, @options)
+      response, options = Api.send_request("/file_actions/gpg_decrypt/#{params[:path]}", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -2039,7 +2039,7 @@ module Files
       raise MissingParameterError.new("Parameter missing: transform_type") if params[:transform_type].nil?
       raise MissingParameterError.new("Parameter missing: target_format") if params[:target_format].nil?
 
-      response, options = Api.send_request("/file_actions/transform/#{@attributes[:path]}", :post, params, @options)
+      response, options = Api.send_request("/file_actions/transform/#{params[:path]}", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -2063,7 +2063,7 @@ module Files
       raise MissingParameterError.new("Parameter missing: path") if params[:path].nil?
       raise MissingParameterError.new("Parameter missing: destination") if params[:destination].nil?
 
-      response, options = Api.send_request("/file_actions/move/#{@attributes[:path]}", :post, params, @options)
+      response, options = Api.send_request("/file_actions/move/#{params[:path]}", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -2091,7 +2091,7 @@ module Files
       raise MissingParameterError.new("Parameter missing: path") if params[:path].nil?
       raise MissingParameterError.new("Parameter missing: destination") if params[:destination].nil?
 
-      response, options = Api.send_request("/file_actions/copy/#{@attributes[:path]}", :post, params, @options)
+      response, options = Api.send_request("/file_actions/copy/#{params[:path]}", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -2112,7 +2112,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: recursive must be a single value, not #{params[:recursive].class}") if [ Array, Hash ].any? { |klass| params[:recursive].is_a?(klass) }
       raise MissingParameterError.new("Parameter missing: path") if params[:path].nil?
 
-      response, options = Api.send_request("/file_actions/delete/#{@attributes[:path]}", :post, params, @options)
+      response, options = Api.send_request("/file_actions/delete/#{params[:path]}", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -2149,7 +2149,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: with_direct_connection_info must be a single value, not #{params[:with_direct_connection_info].class}") if [ Array, Hash ].any? { |klass| params[:with_direct_connection_info].is_a?(klass) }
       raise MissingParameterError.new("Parameter missing: path") if params[:path].nil?
 
-      response, options = Api.send_request("/file_actions/begin_upload/#{@attributes[:path]}", :post, params, @options)
+      response, options = Api.send_request("/file_actions/begin_upload/#{params[:path]}", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

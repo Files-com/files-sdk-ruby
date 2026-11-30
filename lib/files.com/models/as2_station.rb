@@ -290,7 +290,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: pkcs12_password must be an String") if !params[:pkcs12_password].nil? and !params[:pkcs12_password].is_a?(String)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/as2_stations/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("As2Station") }
+      response, options = Api.send_request("/as2_stations/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("As2Station") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -310,7 +310,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/as2_stations/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/as2_stations/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

@@ -117,7 +117,7 @@ module Files
       raise MissingParameterError.new("Parameter missing: group_id") if params[:group_id].nil?
       raise MissingParameterError.new("Parameter missing: user_id") if params[:user_id].nil?
 
-      response, options = Api.send_request("/group_users/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("GroupUser") }
+      response, options = Api.send_request("/group_users/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("GroupUser") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -143,7 +143,7 @@ module Files
       raise MissingParameterError.new("Parameter missing: group_id") if params[:group_id].nil?
       raise MissingParameterError.new("Parameter missing: user_id") if params[:user_id].nil?
 
-      response, options = Api.send_request("/group_users/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/group_users/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

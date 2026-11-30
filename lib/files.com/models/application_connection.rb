@@ -138,7 +138,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: secret_id must be an Integer") if !params[:secret_id].nil? and !params[:secret_id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/application_connections/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("ApplicationConnection") }
+      response, options = Api.send_request("/application_connections/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("ApplicationConnection") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -158,7 +158,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/application_connections/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/application_connections/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

@@ -1337,7 +1337,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/users/#{@attributes[:id]}/2fa/reset", :post, params, @options)
+      response, options = Api.send_request("/users/#{params[:id]}/2fa/reset", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -1356,7 +1356,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/users/#{@attributes[:id]}/resend_welcome_email", :post, params, @options)
+      response, options = Api.send_request("/users/#{params[:id]}/resend_welcome_email", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -1375,7 +1375,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/users/#{@attributes[:id]}/unlock", :post, params, @options)
+      response, options = Api.send_request("/users/#{params[:id]}/unlock", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -1535,7 +1535,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: convert_to_partner_user must be a single value, not #{params[:convert_to_partner_user].class}") if [ Array, Hash ].any? { |klass| params[:convert_to_partner_user].is_a?(klass) }
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/users/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("User") }
+      response, options = Api.send_request("/users/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("User") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -1557,7 +1557,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: new_owner_id must be an Integer") if !params[:new_owner_id].nil? and !params[:new_owner_id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/users/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/users/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

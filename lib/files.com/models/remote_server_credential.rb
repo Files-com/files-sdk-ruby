@@ -606,7 +606,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: wasabi_secret_key must be an String") if !params[:wasabi_secret_key].nil? and !params[:wasabi_secret_key].is_a?(String)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/remote_server_credentials/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("RemoteServerCredential") }
+      response, options = Api.send_request("/remote_server_credentials/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("RemoteServerCredential") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -626,7 +626,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/remote_server_credentials/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/remote_server_credentials/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

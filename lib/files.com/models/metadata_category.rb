@@ -87,7 +87,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: default_columns must be an Array") if !params[:default_columns].nil? and !params[:default_columns].is_a?(Array)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/metadata_categories/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("MetadataCategory") }
+      response, options = Api.send_request("/metadata_categories/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("MetadataCategory") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -107,7 +107,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/metadata_categories/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/metadata_categories/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

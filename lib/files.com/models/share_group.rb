@@ -102,7 +102,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: members must be an Array") if !params[:members].nil? and !params[:members].is_a?(Array)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/share_groups/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("ShareGroup") }
+      response, options = Api.send_request("/share_groups/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("ShareGroup") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -122,7 +122,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/share_groups/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/share_groups/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

@@ -198,7 +198,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: domain must be an String") if !params[:domain].nil? and !params[:domain].is_a?(String)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/custom_domains/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("CustomDomain") }
+      response, options = Api.send_request("/custom_domains/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("CustomDomain") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -218,7 +218,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/custom_domains/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/custom_domains/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

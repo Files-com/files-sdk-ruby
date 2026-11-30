@@ -148,7 +148,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/snapshots/#{@attributes[:id]}/finalize", :post, params, @options)
+      response, options = Api.send_request("/snapshots/#{params[:id]}/finalize", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -173,7 +173,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: paths must be an Array") if !params[:paths].nil? and !params[:paths].is_a?(Array)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/snapshots/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("Snapshot") }
+      response, options = Api.send_request("/snapshots/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("Snapshot") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -193,7 +193,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/snapshots/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/snapshots/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

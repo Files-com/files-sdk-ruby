@@ -121,7 +121,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/expectation_incidents/#{@attributes[:id]}/acknowledge", :post, params, @options)
+      response, options = Api.send_request("/expectation_incidents/#{params[:id]}/acknowledge", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -143,7 +143,7 @@ module Files
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
       raise MissingParameterError.new("Parameter missing: snoozed_until") if params[:snoozed_until].nil?
 
-      response, options = Api.send_request("/expectation_incidents/#{@attributes[:id]}/snooze", :post, params, @options)
+      response, options = Api.send_request("/expectation_incidents/#{params[:id]}/snooze", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -162,7 +162,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/expectation_incidents/#{@attributes[:id]}/resolve", :post, params, @options)
+      response, options = Api.send_request("/expectation_incidents/#{params[:id]}/resolve", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

@@ -174,7 +174,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: description must be an String") if !params[:description].nil? and !params[:description].is_a?(String)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/child_site_management_policies/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("ChildSiteManagementPolicy") }
+      response, options = Api.send_request("/child_site_management_policies/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("ChildSiteManagementPolicy") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -194,7 +194,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/child_site_management_policies/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/child_site_management_policies/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

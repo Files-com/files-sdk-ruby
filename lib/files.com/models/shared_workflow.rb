@@ -70,7 +70,7 @@ module Files
       raise MissingParameterError.new("Parameter missing: submission_id") if params[:submission_id].nil?
       raise MissingParameterError.new("Parameter missing: file_path") if params[:file_path].nil?
 
-      response, options = Api.send_request("/shared_workflows/#{@attributes[:id]}/run_workflow", :post, params, @options)
+      response, options = Api.send_request("/shared_workflows/#{params[:id]}/run_workflow", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

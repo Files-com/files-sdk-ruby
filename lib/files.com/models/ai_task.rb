@@ -342,7 +342,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/ai_tasks/#{@attributes[:id]}/manual_run", :post, params, @options)
+      response, options = Api.send_request("/ai_tasks/#{params[:id]}/manual_run", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -399,7 +399,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/ai_tasks/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("AiTask") }
+      response, options = Api.send_request("/ai_tasks/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("AiTask") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -419,7 +419,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/ai_tasks/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/ai_tasks/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

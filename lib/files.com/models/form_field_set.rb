@@ -188,7 +188,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: form_fields must be an Array") if !params[:form_fields].nil? and !params[:form_fields].is_a?(Array)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/form_field_sets/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("FormFieldSet") }
+      response, options = Api.send_request("/form_field_sets/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("FormFieldSet") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -208,7 +208,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/form_field_sets/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/form_field_sets/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

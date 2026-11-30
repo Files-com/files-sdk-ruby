@@ -34,5 +34,11 @@ module Files
     def brand
       @attributes[:brand]
     end
+
+    # URL of the application's square logo image.
+    # @return [String, nil] the field value, or nil when absent.
+    def logo_url
+      @attributes[:logo_url]
+    end
   end
 end

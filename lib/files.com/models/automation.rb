@@ -707,7 +707,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/automations/#{@attributes[:id]}/upgrade", :post, params, @options)
+      response, options = Api.send_request("/automations/#{params[:id]}/upgrade", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -728,7 +728,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: items must be an Array") if !params[:items].nil? and !params[:items].is_a?(Array)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/automations/#{@attributes[:id]}/manual_run", :post, params, @options)
+      response, options = Api.send_request("/automations/#{params[:id]}/manual_run", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -825,7 +825,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: automation must be an String") if !params[:automation].nil? and !params[:automation].is_a?(String)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/automations/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("Automation") }
+      response, options = Api.send_request("/automations/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("Automation") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -845,7 +845,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/automations/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/automations/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

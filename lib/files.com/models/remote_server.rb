@@ -1396,7 +1396,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/remote_servers/#{@attributes[:id]}/agent_nodes", :get, params, @options)
+      response, options = Api.send_request("/remote_servers/#{params[:id]}/agent_nodes", :get, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -1415,7 +1415,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/remote_servers/#{@attributes[:id]}/agent_push_update", :post, params, @options)
+      response, options = Api.send_request("/remote_servers/#{params[:id]}/agent_push_update", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
@@ -1604,7 +1604,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: wasabi_region must be an String") if !params[:wasabi_region].nil? and !params[:wasabi_region].is_a?(String)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/remote_servers/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("RemoteServer") }
+      response, options = Api.send_request("/remote_servers/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("RemoteServer") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -1624,7 +1624,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/remote_servers/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/remote_servers/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

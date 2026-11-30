@@ -203,7 +203,7 @@ module Files
       raise MissingParameterError.new("Parameter missing: path") if params[:path].nil?
       raise MissingParameterError.new("Parameter missing: token") if params[:token].nil?
 
-      response, options = Api.send_request("/locks/#{@attributes[:path]}", :delete, params, @options)
+      response, options = Api.send_request("/locks/#{params[:path]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

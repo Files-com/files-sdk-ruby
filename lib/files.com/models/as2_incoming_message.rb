@@ -247,7 +247,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/as2_incoming_messages/#{@attributes[:id]}/replay", :post, params, @options)
+      response, options = Api.send_request("/as2_incoming_messages/#{params[:id]}/replay", :post, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

@@ -131,7 +131,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: default_channel must be a single value, not #{params[:default_channel].class}") if [ Array, Hash ].any? { |klass| params[:default_channel].is_a?(klass) }
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/event_channels/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("EventChannel") }
+      response, options = Api.send_request("/event_channels/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("EventChannel") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -151,7 +151,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/event_channels/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/event_channels/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

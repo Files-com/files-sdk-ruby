@@ -112,7 +112,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: logo_click_href must be an String") if !params[:logo_click_href].nil? and !params[:logo_click_href].is_a?(String)
       raise MissingParameterError.new("Parameter missing: path") if params[:path].nil?
 
-      response, options = Api.send_request("/styles/#{@attributes[:path]}", :patch, params, @options) { |reply| reply.require_object("Style") }
+      response, options = Api.send_request("/styles/#{params[:path]}", :patch, params, @options) { |reply| reply.require_object("Style") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -132,7 +132,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: path must be an String") if !params[:path].nil? and !params[:path].is_a?(String)
       raise MissingParameterError.new("Parameter missing: path") if params[:path].nil?
 
-      response, options = Api.send_request("/styles/#{@attributes[:path]}", :delete, params, @options)
+      response, options = Api.send_request("/styles/#{params[:path]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

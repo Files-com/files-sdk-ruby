@@ -143,7 +143,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: private_key must be an String") if !params[:private_key].nil? and !params[:private_key].is_a?(String)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/sftp_host_keys/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("SftpHostKey") }
+      response, options = Api.send_request("/sftp_host_keys/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("SftpHostKey") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -163,7 +163,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/sftp_host_keys/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/sftp_host_keys/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

@@ -293,7 +293,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: preferred_workspace_id must be an Integer") if !params[:preferred_workspace_id].nil? and !params[:preferred_workspace_id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/groups/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("Group") }
+      response, options = Api.send_request("/groups/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("Group") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -313,7 +313,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/groups/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/groups/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

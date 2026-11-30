@@ -239,7 +239,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: attachment_delete must be a single value, not #{params[:attachment_delete].class}") if [ Array, Hash ].any? { |klass| params[:attachment_delete].is_a?(klass) }
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/behaviors/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("Behavior") }
+      response, options = Api.send_request("/behaviors/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("Behavior") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -259,7 +259,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/behaviors/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/behaviors/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

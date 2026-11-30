@@ -517,6 +517,7 @@ bundle.update(
 bundle = Files::Bundle.find(id)
 
 bundle.update_bundle(
+  path: "path",
   recursive: true
 )
 ```

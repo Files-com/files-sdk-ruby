@@ -139,7 +139,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: notify_on_upload must be a single value, not #{params[:notify_on_upload].class}") if [ Array, Hash ].any? { |klass| params[:notify_on_upload].is_a?(klass) }
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/bundle_notifications/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("BundleNotification") }
+      response, options = Api.send_request("/bundle_notifications/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("BundleNotification") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -159,7 +159,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/bundle_notifications/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/bundle_notifications/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

@@ -159,7 +159,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: delivery_policy must be an Hash") if !params[:delivery_policy].nil? and !params[:delivery_policy].is_a?(Hash)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/event_targets/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("EventTarget") }
+      response, options = Api.send_request("/event_targets/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("EventTarget") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -179,7 +179,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/event_targets/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/event_targets/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

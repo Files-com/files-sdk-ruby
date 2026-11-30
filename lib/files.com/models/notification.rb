@@ -399,7 +399,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/notifications/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("Notification") }
+      response, options = Api.send_request("/notifications/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("Notification") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -419,7 +419,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/notifications/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/notifications/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end

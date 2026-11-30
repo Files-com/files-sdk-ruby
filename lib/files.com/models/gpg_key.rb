@@ -288,7 +288,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: name must be an String") if !params[:name].nil? and !params[:name].is_a?(String)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/gpg_keys/#{@attributes[:id]}", :patch, params, @options) { |reply| reply.require_object("GpgKey") }
+      response, options = Api.send_request("/gpg_keys/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("GpgKey") }
       @attributes = response.data
       @options = @options.merge(options)
       [ response, options ]
@@ -308,7 +308,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
-      response, options = Api.send_request("/gpg_keys/#{@attributes[:id]}", :delete, params, @options)
+      response, options = Api.send_request("/gpg_keys/#{params[:id]}", :delete, params, @options)
       @options = @options.merge(options)
       [ response, options ]
     end
