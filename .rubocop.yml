@@ -86,9 +86,6 @@ Naming/PredicateName:
 Naming/VariableNumber:
   Enabled: false
 
-Security/YAMLLoad:
-  Enabled: false
-
 Style/AccessModifierDeclarations:
   Enabled: false
 
