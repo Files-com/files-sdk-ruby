@@ -11,5 +11,6 @@ RSpec.describe Files::URI do
     it { expect(described_class.normalized_path("lorem%20ipsum.txt")).to eq("lorem%2520ipsum.txt") }
     it { expect(described_class.normalized_path("lorem%ipsum.txt")).to eq("lorem%25ipsum.txt") }
     it { expect(described_class.normalized_path("lorem ipsum.txt")).to eq("lorem%20ipsum.txt") }
+    it { expect(described_class.normalized_path("folder/report.txt \t\n")).to eq("folder/report.txt%20%09%0A") }
   end
 end

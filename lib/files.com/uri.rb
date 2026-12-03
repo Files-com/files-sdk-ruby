@@ -50,7 +50,7 @@ module Files
       end
       # String#split(delimeter, -1) uses the more strict splitting behavior
       # found by default in Python.
-      result = path.strip.split(Addressable::URI::SLASH, -1).map do |segment|
+      result = path.split(Addressable::URI::SLASH, -1).map do |segment|
         normalize_component(
           segment,
           Addressable::URI::CharacterClasses::PCHAR
