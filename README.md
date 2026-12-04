@@ -1,40 +1,33 @@
 # Files.com Ruby Client
 
-The Files.com Ruby Client provides a direct, high performance integration to Files.com from applications written in Ruby.
+The Files.com Ruby SDK lets Ruby applications manage files, folders, users, and other resources through the Files.com API.
 
-Files.com is the cloud-native, next-gen MFT, SFTP, and secure file-sharing platform that replaces brittle legacy servers with one always-on, secure fabric. Automate mission-critical file flows—across any cloud, protocol, or partner—while supporting human collaboration and eliminating manual work.
-
-With universal SFTP, AS2, HTTPS, and 50+ native connectors backed by military-grade encryption, Files.com unifies governance, visibility, and compliance in a single pane of glass.
-
-The content included here should be enough to get started, but please visit our
-[Developer Documentation Website](https://developers.files.com/ruby/) for the complete documentation.
+The [developer documentation](https://developers.files.com/ruby/) provides the complete API reference and additional guides for integrating the SDK into your application.
 
 
 ## Introduction
 
 For integration choices and credential scope, start with [SDKs & APIs](https://www.files.com/docs/clients-and-protocols/sdks-and-apis). [Scripts, APIs & Application Workflows](https://www.files.com/docs/automated-workflows/scripts-apis-and-application-workflows) explains how to coordinate Files.com operations with the work your application owns.
 
-The Files.com Ruby gem provides convenient access to all aspects of Files.com from applications written in the Ruby language.
+The Files.com Ruby gem gives your application access to file and folder operations as well as administrative tasks, such as adding or removing users, onboarding partners and retrieving information about Automations.
 
-Files.com customers use our Ruby gem for directly working with files and folders as well as performing management tasks such as adding/removing users, onboarding counterparties, retrieving information about automations and more.
-
-The Ruby gem uses the Files.com RESTful APIs via the HTTPS protocol (port 443) to securely communicate and transfer files so no firewall changes should be required in order to allow connectivity to Files.com.
+The SDK uses HTTPS on port 443 for API requests and file transfers, so you usually do not need to open additional firewall ports. Your network must allow outbound HTTPS connections to Files.com and the storage hosts used for transfers.
 
 ### Files.com is a Ruby Shop
 
-At Files.com, we use Ruby as a primary language all over the company.  Our main server-side API is developed in Ruby, as are many of our microservices.
+Ruby is one of our primary development languages. We use it for the Files.com API and many of our microservices.
 
-This Ruby gem is used directly in many internal projects at Files.com, including several of the integrations we maintain.  You can expect the official Files.com Ruby gem to be highly performant and kept up to date at all times.
+Many internal projects and Files.com integrations use this gem directly. We continue to develop and maintain it for those projects and for the customer applications that depend on it.
 
 ### Installation
 
-To install the gem, simply use Rubygems:
+You can install the gem directly with RubyGems:
 
 ```bash
 gem install files.com
 ```
 
-You can also use Bundler, by adding `files.com` to your app's `Gemfile`:
+If your application uses Bundler, add `files.com` to its `Gemfile`:
 
 ```ruby
 gem 'files.com', '~> 1.0'
@@ -92,17 +85,11 @@ Don't forget to replace the placeholder, `YOUR_API_KEY`, with your actual API ke
 
 Create a session with the username and password of an active user. The session uses that user's permissions, including any delegated administrative access. [Workspaces](https://developers.files.com/ruby/overview/workspaces) describes account scope and administrative access.
 
-Sessions use the exact same session timeout settings as web interface sessions. When a
-session times out, simply create a new session and resume where you left off. This process is not
-automatically handled by our SDKs because we do not want to store password information in memory without
-your explicit consent.
+Sessions use the same timeout settings as sessions in the web interface. When a session expires, create a new one and use it to authenticate subsequent SDK calls. The SDK does not renew sessions automatically because doing so would require keeping your password in memory without your explicit consent.
 
 #### Logging In
 
-To create a session, the `create` method is called on the `Files::Session` object with the user's username and
-password.
-
-This returns a session object that can be used to authenticate SDK method calls.
+To create a session, call `Files::Session.create()` with the user's username and password. The returned session object can be used to authenticate subsequent SDK calls.
 
 ```ruby title="Example Request"
 begin
@@ -116,7 +103,7 @@ end
 
 #### Using a Session
 
-Once a session has been created, you can store the session globally, use the session per object, or use the session per request to authenticate SDK operations.
+Once you have created a session, you can configure it globally or use it to authenticate a particular object or request.
 
 ```ruby title="Example Requests"
 ## You may set the returned session to be used by default for subsequent requests.
@@ -137,7 +124,7 @@ end
 
 #### Logging Out
 
-User sessions can be ended calling the `destroy` method on the `session` object.
+To end a user session, call `session.destroy()` on the session object returned when you logged in.
 
 ```ruby title="Example Request"
 begin
@@ -157,10 +144,9 @@ The Ruby SDK is configured by setting attributes on the `Files` object.
 
 #### Base URL
 
-Set this to the full https:// URL of your Files.com subdomain (e.g. `https://MY-SUBDOMAIN.files.com`).
-This is not required in most cases, but one benefit of setting it is that it ensures that authentication failures will be logged to your site's API logs.  Without setting this, we won't know which site to associate the authentication failure with, and it won't be logged to your site's API logs.
-This is always required if your site is configured to disable global acceleration.
-This can also be set to use a mock server in development or CI.
+Setting a base URL is optional for most sites. Use your site's full HTTPS address, such as `https://MY-SUBDOMAIN.files.com`, to identify the site even when authentication fails. This allows those failures to appear in your site's API logs. Without a site-specific URL, Files.com cannot associate an authentication failure with your site or record it in those logs.
+
+You must set a site-specific base URL if your site has global acceleration disabled. You can also point the SDK at a mock server for development or CI.
 
 ```ruby title="Example setting"
 Files.base_url = "https://SUBDOMAIN.files.com"
@@ -241,15 +227,11 @@ To sort the returned data, pass in the ```sort_by``` method argument.
 Each resource supports a unique set of valid sort fields and can only be sorted by one field at a
 time.
 
-The argument value is a Ruby hash that has a key of the resource field name to sort on and a value
-of either ```"asc"``` or ```"desc"``` to specify the sort order.
+Use a Ruby hash with the field name as its key and `"asc"` or `"desc"` as its value.
 
-#### Special note about the List Folder Endpoint
+#### Folder Listing Order
 
-For historical reasons, and to maintain compatibility
-with a variety of other cloud-based MFT and EFSS services, Folders will always be listed before Files
-when listing a Folder.  This applies regardless of the sorting parameters you provide.  These *will* be
-used, after the initial sort application of Folders before Files.
+Folder listings always place folders before files, regardless of the requested sort order. The sort parameters apply within each group. This preserves compatibility with the folder-first order used by other file-transfer and file-sharing services.
 
 ```ruby title="Sort Example"
 begin
@@ -273,8 +255,7 @@ single field.
 Each resource supports a unique set of valid filter fields, filter combinations, and combinations of
 filters and sort fields.
 
-The passed in argument value is a Ruby hash that has a key of the resource field name to filter on
-and a passed in value to use in the filter comparison.
+Use a Ruby hash with the field name as its key and the comparison value as its value.
 
 #### Filter Types
 
@@ -503,20 +484,9 @@ Files.language = 'es'
 
 ## Errors
 
-The Files.com Ruby SDK will return errors by raising exceptions. There are many exception classes defined in the Files SDK that correspond
-to specific errors.
+The Ruby SDK raises exceptions when an operation fails. SDK exceptions originate within the SDK, such as parameter validation or connection failures. API exceptions represent errors returned by the Files.com API and are grouped by error type. The exception class identifies the kind of failure, and its `message` attribute provides further details.
 
-The raised exceptions come from two categories:
-
-1.  SDK Exceptions - errors that originate within the SDK
-2.  API Exceptions - errors that occur due to the response from the Files.com API.  These errors are grouped into common error types.
-
-There are several types of exceptions within each category.  Exception classes indicate different types of errors and are named in a
-fashion that describe the general premise of the originating error.  More details can be found in the `message` attribute of
-the capture exception object.
-
-Use standard Ruby exception handling to detect and deal with errors.  It is generally recommended to rescue for specific errors first, then
-rescue for general `Files::Error` as a catch-all.
+Use standard Ruby exception handling to respond to these errors. Handle the specific exception classes that need their own response first. You can then rescue `Files::Error` to handle any remaining SDK or API exceptions.
 
 ```ruby title="Example Error Handling"
 begin
@@ -545,12 +515,11 @@ Files::APIConnectionError -> Files::Error -> StandardError
 | `AuthenticationError`| Not enough authentication information has been provided |
 | `InvalidParameterError`| A passed in parameter is invalid |
 | `MissingParameterError`| A method parameter is missing |
-| `NotImplementedError`| The called method has not be implemented by the SDK |
+| `NotImplementedError`| The called method has not been implemented by the SDK |
 
 #### API Errors
 
-API errors are errors returned by the Files.com API.  Each exception class inherits from an error group base class.
-The error group base class indicates a particular type of error.
+Each API exception class inherits from a base class for its error group. This lets you catch a specific error or handle the broader category through the group's base class.
 
 ```ruby title="Example API Exception Class Inheritance Structure"
 Files::FolderAdminPermissionRequiredError -> Files::NotAuthorizedError -> Files::Error -> StandardError
@@ -774,10 +743,7 @@ Files::FolderAdminPermissionRequiredError -> Files::NotAuthorizedError -> Files:
 
 ## Pagination
 
-Certain API operations return lists of objects. When the number of objects in the list is large,
-the API will paginate the results.
-
-The Files.com Ruby SDK provides multiple ways to paginate through lists of objects.
+Some API operations divide large lists of results into pages. For those operations, the SDK returns one page at a time. You can use `auto_paging_each` to iterate through all results, or request each subsequent page explicitly.
 
 ### Automatic Pagination
 
@@ -979,7 +945,7 @@ reference locally. YARD is a development dependency; using the SDK does not
 require it. The normal `build.sh` also generates the reference. `bundle exec rake
 build` generates it before packaging and includes `doc/` in the gem.
 
-### Modification dates during downloads
+## Modification Dates During Downloads
 
 `Files.check_download_modification_time` defaults to `true`; an `ApiClient` can set its own value. A download's keyword or record option overrides the client/global default:
 
@@ -993,4 +959,14 @@ file.download_file("local.bin", check_download_modification_time: true)
 
 Disabling this option suppresses automatic date preconditions and newer-date checks. Source changes detectable only by timestamps can then go undetected; strong ETag/version, size, byte and HTTP error checks remain enabled.
 
-When storage supplies a valid `Last-Modified` HTTP date, downloads keep that first date and send it as `If-Unmodified-Since` on subsequent requests, retries and signed URL renewals when no stronger version protection applies. A `412` response, or a successful response with a newer valid date, stops that attempt before its body is used. Missing or invalid dates remain compatible. This check has one-second precision: it cannot detect preserved timestamps, same-second edits or changes during one response, and it does not establish a strong version, enable parallel downloads or authorize persistent resume. Files dated in the future can be refused even when unchanged; correct the source machine's clock and file modification time before retrying. An adaptive download (`transfer:`) to a local file that finds a source change (this check, a strong version change or storage's `409 download_source_changed`) starts the whole file over from its first byte, once its requests in flight have settled, with a new download URL and without the old date or version, up to `Files.max_network_retries` times, counting each restart however far it got. A source that keeps changing, or a setting of `0`, fails with `Files::Transfer::VersionChangedError` and can leave a partial local file; `download_content` starts its IO over only before anything was written to it. An interrupted whole response retries only when its destination can start over; an IO that already received bytes and cannot restart fails instead of replaying them. The ordinary download helpers stream one response and renew expired URLs before writing a refusal's bytes. Returning a download URL alone does not send a content request.
+When storage supplies a valid `Last-Modified` HTTP date, the SDK retains that first date for the download. Subsequent requests, retries and signed URL renewals send it as `If-Unmodified-Since` unless stronger version protection applies. An HTTP 412 response, or a successful response with a newer valid date, stops the attempt before its body is used. A missing or invalid date does not by itself fail the download.
+
+Because HTTP dates have one-second precision, this check cannot detect preserved timestamps, same-second edits or changes during a single response. It does not establish a strong version of the file, enable parallel downloads or provide the validation needed for persistent resume.
+
+A file with a future modification time can be refused even if it has not changed. If that happens, correct the source machine's clock and the file's modification time before retrying.
+
+For an adaptive download (`transfer:`) to a local file, a detected source change restarts the entire file. This includes a change detected by the date check, a strong version change or storage's `409 download_source_changed` response. The SDK first waits for requests already in flight to settle, then obtains a new download URL without retaining the previous date or version. Each restart counts against `Files.max_network_retries`, regardless of how far that attempt progressed.
+
+If the source keeps changing until those retries are exhausted, or a change is detected with `Files.max_network_retries` set to `0`, the download raises `Files::Transfer::VersionChangedError` and can leave a partial local file. `download_content` can restart its IO only before any bytes have been written to it. An interrupted whole response also retries only if its destination can start over. An IO that has already received bytes and cannot restart fails rather than receiving those bytes again.
+
+The ordinary download helpers stream one response at a time and renew expired URLs without writing the expiry response's body to the destination. A helper that returns only a download URL does not send a content request.
