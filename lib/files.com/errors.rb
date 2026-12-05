@@ -133,6 +133,7 @@ module Files
   class FilesAgentFailedAuthorizationError < NotAuthorizedError; end
   class FolderAdminOrBillingPermissionRequiredError < NotAuthorizedError; end
   class FolderAdminPermissionRequiredError < NotAuthorizedError; end
+  class ForbiddenError < NotAuthorizedError; end
   class FullPermissionRequiredError < NotAuthorizedError; end
   class HistoryPermissionRequiredError < NotAuthorizedError; end
   class InAppAiAssistantUnavailableError < NotAuthorizedError; end

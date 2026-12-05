@@ -611,6 +611,7 @@ Files::FolderAdminPermissionRequiredError -> Files::NotAuthorizedError -> Files:
 |`FilesAgentFailedAuthorizationError`|  `NotAuthorizedError` |
 |`FolderAdminOrBillingPermissionRequiredError`|  `NotAuthorizedError` |
 |`FolderAdminPermissionRequiredError`|  `NotAuthorizedError` |
+|`ForbiddenError`|  `NotAuthorizedError` |
 |`FullPermissionRequiredError`|  `NotAuthorizedError` |
 |`HistoryPermissionRequiredError`|  `NotAuthorizedError` |
 |`InAppAiAssistantUnavailableError`|  `NotAuthorizedError` |
