@@ -1297,7 +1297,7 @@ module Files
       @attributes[:announcements_read] = value
     end
 
-    # If true when changing authentication_method from `password` to `sso`, remove all two-factor methods. Ignored in all other cases.
+    # If true when changing authentication_method from `password` to `sso`, remove all two-factor methods; ignored in all other cases. Whenever this is true and the user has a two-factor method whose setup is complete, the request requires re-authentication.
     # @return [Boolean, nil] the field value, or nil when absent.
     def clear_2fa
       @attributes[:clear_2fa]
@@ -1452,7 +1452,7 @@ module Files
     # @option params [Boolean] workspace_admin Whether the user is an administrator of their own Custom Workspace. Does not reflect administration granted through Permissions.
     # @option params [String] username User's username
     # @option params [Integer] workspace_id Workspace ID. Only Site Administrators can change this field. Values supplied by Workspace Administrators, Group Administrators, or other non-Site Administrators using `/user` are ignored.
-    # @option params [Boolean] clear_2fa If true when changing authentication_method from `password` to `sso`, remove all two-factor methods. Ignored in all other cases.
+    # @option params [Boolean] clear_2fa If true when changing authentication_method from `password` to `sso`, remove all two-factor methods; ignored in all other cases. Whenever this is true and the user has a two-factor method whose setup is complete, the request requires re-authentication.
     # @option params [Boolean] convert_to_partner_user Required when assigning a Partner to an existing non-Partner user. If true, convert the user by assigning the partner_id provided.
     # @return [Array(Files::Response, Hash)] the response and persisted request options.
     # @raise [Files::MissingParameterError] if a required parameter or the current object primary key is missing.
@@ -1942,7 +1942,7 @@ module Files
     # @option params [Boolean] workspace_admin Whether the user is an administrator of their own Custom Workspace. Does not reflect administration granted through Permissions.
     # @option params [String] username User's username
     # @option params [Integer] workspace_id Workspace ID. Only Site Administrators can change this field. Values supplied by Workspace Administrators, Group Administrators, or other non-Site Administrators using `/user` are ignored.
-    # @option params [Boolean] clear_2fa If true when changing authentication_method from `password` to `sso`, remove all two-factor methods. Ignored in all other cases.
+    # @option params [Boolean] clear_2fa If true when changing authentication_method from `password` to `sso`, remove all two-factor methods; ignored in all other cases. Whenever this is true and the user has a two-factor method whose setup is complete, the request requires re-authentication.
     # @option params [Boolean] convert_to_partner_user Required when assigning a Partner to an existing non-Partner user. If true, convert the user by assigning the partner_id provided.
     # @param options [Hash] Request configuration; see {Files::Api.send_request}.
     # @return [Files::User] the returned record.
