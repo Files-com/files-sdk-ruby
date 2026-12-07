@@ -699,7 +699,7 @@ module Files
       @attributes[:create_snapshot] = value
     end
 
-    # If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true.
+    # Has no effect. A Share Link's snapshot is always finalized when the link is created.
     # @return [Boolean, nil] the field value, or nil when absent.
     def finalize_snapshot
       @attributes[:finalize_snapshot]
@@ -776,7 +776,7 @@ module Files
     # @option params [String] description Public description
     # @option params [Boolean] dont_separate_submissions_by_folder Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
     # @option params [String] expires_at Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
-    # @option params [Boolean] finalize_snapshot If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true.
+    # @option params [Boolean] finalize_snapshot Has no effect. A Share Link's snapshot is always finalized when the link is created.
     # @option params [Integer] inbox_id ID of the associated inbox, if available.
     # @option params [Integer] max_uses Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
     # @option params [Integer] group_id Owning group ID. If set, members of this group can view, edit, and share this Share Link.
@@ -997,7 +997,7 @@ module Files
     # @option params [Boolean] create_snapshot If true, create a snapshot of this bundle's contents.
     # @option params [Boolean] dont_separate_submissions_by_folder Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
     # @option params [String] expires_at Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
-    # @option params [Boolean] finalize_snapshot If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true.
+    # @option params [Boolean] finalize_snapshot Has no effect. A Share Link's snapshot is always finalized when the link is created.
     # @option params [Integer] max_uses Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
     # @option params [Integer] group_id Owning group ID. If set, members of this group can view, edit, and share this Share Link.
     # @option params [String] internal_name Internal name for identifying this Share Link.
@@ -1103,7 +1103,7 @@ module Files
     # @option params [String] description Public description
     # @option params [Boolean] dont_separate_submissions_by_folder Do not create subfolders for files uploaded to this share. Upload-only Share Links with non-recursive folder access require this to be true. If omitted on create, the API sets it to true for those links. Note: there are subtle security pitfalls with allowing anonymous uploads from multiple users to live in the same folder. We strongly discourage use of this option unless absolutely required.
     # @option params [String] expires_at Explicit Bundle expiration date/time. If not set, the site-wide expiration setting may apply.
-    # @option params [Boolean] finalize_snapshot If true, finalize the snapshot of this bundle's contents. Note that `create_snapshot` must also be true.
+    # @option params [Boolean] finalize_snapshot Has no effect. A Share Link's snapshot is always finalized when the link is created.
     # @option params [Integer] inbox_id ID of the associated inbox, if available.
     # @option params [Integer] max_uses Visitor limit configured for this Share Link. Null uses the Site-wide cap, if set. The configured limit cannot exceed the Site-wide cap.
     # @option params [Integer] group_id Owning group ID. If set, members of this group can view, edit, and share this Share Link.
