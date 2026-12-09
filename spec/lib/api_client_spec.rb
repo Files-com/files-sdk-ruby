@@ -885,7 +885,8 @@ RSpec.describe Files::ApiClient do
       Files.max_network_retries = original_retries
     end
 
-    it "continues a request once at the regional origin a lockout region mismatch names, and keeps that origin for the returned model" do
+    it "continues a request once at the Files.com origin a lockout region mismatch names, or at another the region handler approves, and keeps that origin for the returned model" do
+      original_handler = Files.region_handler
       certificate = lambda do |subject, key, issuer, issuer_key, extensions|
         cert = OpenSSL::X509::Certificate.new
         cert.version = 2
@@ -905,19 +906,21 @@ RSpec.describe Files::ApiClient do
       peer_key = OpenSSL::PKey::RSA.new(2048)
       peer_extensions = [
         [ "basicConstraints", "CA:FALSE", true ], [ "keyUsage", "digitalSignature, keyEncipherment", true ], [ "extendedKeyUsage", "serverAuth", false ],
-        [ "subjectAltName", "DNS:issuer.example.com, DNS:target.example.com", false ], [ "authorityKeyIdentifier", "keyid", false ]
+        [ "subjectAltName", "DNS:issuer.example.com, DNS:region.files.com, DNS:region.example.com", false ], [ "authorityKeyIdentifier", "keyid", false ]
       ]
       tls = OpenSSL::SSL::SSLContext.new
       tls.key = peer_key
       tls.cert = certificate.call("/CN=issuer.example.com", peer_key, ca, ca_key, peer_extensions)
       trust = OpenSSL::X509::Store.new
       trust.add_cert(ca)
-      # The fixture connection's proxy is this peer. It accepts the two CONNECTs the request needs and serves both
-      # origins over TLS itself: the configured issuer answers with the region mismatch, and the regional origin it
-      # names answers normally. Readiness waits are bounded at 10 seconds; reads and handshakes also rely on the
-      # client's timeouts. Cleanup below closes every accepted socket and checks that the owned peer finishes.
+      # The fixture connection's proxy is this peer. It accepts each CONNECT the requests need and serves every origin
+      # over TLS itself: the configured issuer answers with the region mismatch naming named_host, and any other origin
+      # answers normally. Readiness waits are bounded at 10 seconds. Reads and handshakes also rely on the client's
+      # timeouts. Closing the listener in the cleanup below ends the peer. The cleanup also closes every accepted socket
+      # and checks that the owned peer finishes.
       requests = []
       accepted = []
+      named_host = "region.files.com"
       listener = TCPServer.new("127.0.0.1", 0)
       require "io/wait"
       wait_readable = lambda do |io|
@@ -925,7 +928,7 @@ RSpec.describe Files::ApiClient do
         raise IOError, "the region fixture peer waited too long" unless decrypted || io.to_io.wait_readable(10)
       end
       peer = Thread.new do
-        2.times do
+        loop do
           wait_readable.call(listener)
           socket = listener.accept
           accepted << socket
@@ -945,7 +948,7 @@ RSpec.describe Files::ApiClient do
           end
           requests << [ authority, request_line[0], request_line[1], headers["x-filesapi-key"] ]
           status, body = if authority == "issuer.example.com:443"
-                           [ "403 Forbidden", { error: "Lockout region mismatch", type: "not-authenticated/lockout-region-mismatch", data: { host: "target.example.com" } } ]
+                           [ "403 Forbidden", { error: "Lockout region mismatch", type: "not-authenticated/lockout-region-mismatch", data: { host: named_host } } ]
                          else
                            [ "200 OK", { id: 840, code: "regional" } ]
                          end
@@ -953,7 +956,7 @@ RSpec.describe Files::ApiClient do
           tls_socket.write("HTTP/1.1 #{status}\r\nContent-Type: application/json\r\nContent-Length: #{json.bytesize}\r\nConnection: close\r\n\r\n#{json}")
           tls_socket.close
         rescue OpenSSL::SSL::SSLError, IOError, SystemCallError
-          next
+          break if listener.closed?
         ensure
           socket&.close
         end
@@ -962,17 +965,37 @@ RSpec.describe Files::ApiClient do
       connection = described_class.build_default_conn
       connection.proxy = "http://127.0.0.1:#{listener.addr[1]}"
       connection.ssl.cert_store = trust
+      client = described_class.new(connection)
       Files.base_url = "https://issuer.example.com"
 
-      bundle = Files::Bundle.find(840, {}, api_key: "key", client: described_class.new(connection))
+      bundle = Files::Bundle.find(840, {}, api_key: "key", client: client)
 
       expect([ bundle.id, bundle.attributes[:code] ]).to eq([ 840, "regional" ])
-      expect(bundle.options).to include(base_url: "https://target.example.com")
+      expect(bundle.options).to include(base_url: "https://region.files.com")
       path = "/api/rest/v1/bundles/840?id=840"
-      expect(requests).to eq([ [ "issuer.example.com:443", "GET", path, "key" ], [ "target.example.com:443", "GET", path, "key" ] ])
+      issuer_request = [ "issuer.example.com:443", "GET", path, "key" ]
+      expect(requests).to eq([ issuer_request, [ "region.files.com:443", "GET", path, "key" ] ])
       expect(Files.base_url).to eq("https://issuer.example.com")
-      expect(peer.join(10)).to equal(peer)
+
+      %w[region.example.com region.files.com:8443 evilfiles.com files.com.example.com].each do |host|
+        named_host = host
+        requests.clear
+        expect { Files::Bundle.find(840, {}, api_key: "key", client: client) }.to raise_error(Files::LockoutRegionMismatchError)
+        expect(requests).to eq([ issuer_request ])
+      end
+
+      events = []
+      Files.region_handler = lambda do |event|
+        events << event
+        true
+      end
+      %w[region.example.com region.files.com].each do |host|
+        named_host = host
+        expect(Files::Bundle.find(840, {}, api_key: "key", client: client).options).to include(base_url: "https://#{host}")
+      end
+      expect(events.map { |event| event.values_at(:target_origin, :approval_required) }).to eq([ [ "https://region.example.com", true ], [ "https://region.files.com", false ] ])
     ensure
+      Files.region_handler = original_handler
       connection&.close
       listener&.close
       accepted&.each(&:close)

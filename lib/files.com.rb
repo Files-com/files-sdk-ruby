@@ -319,9 +319,10 @@ module Files
   # :automatic (the default) sends the same request once more to that origin, within the same retry count, and keeps
   # using it for the records and pages the request returns. Other requests still start at Files.base_url. It does so
   # only for an error that came over verified HTTPS from the configured base URL through the SDK's own connection, and
-  # only to an https:// origin on a DNS name at port 443 that is not a local or Files.com development name, unless
-  # region_handler approves another. The only exception is plain HTTP from the source to the destination of a
-  # region_http_pairs pair. :disabled raises the error instead, so you can update your own settings and retry.
+  # only to an https:// origin at files.com or a name under it on port 443, which keeps the request's credentials and
+  # body within Files.com. Any other origin, such as a custom domain, needs region_handler's approval. The only
+  # exception is plain HTTP from the source to the destination of a region_http_pairs pair. :disabled raises the error
+  # instead, so you can update your own settings and retry.
   def self.region_policy=(policy)
     raise ArgumentError, "region_policy should be :automatic or :disabled" unless %i[automatic disabled].include?(policy)
 
@@ -350,8 +351,8 @@ module Files
   end
 
   # An optional object with a call method that decides each move to another origin. It receives a frozen Hash with
-  # :reason (:lockout_region_mismatch), :original_origin, :target_origin and :approval_required (true for an IP
-  # address, a localhost, .local, files.test or filesrails.test name, a name without a dot or a port other than 443).
+  # :reason (:lockout_region_mismatch), :original_origin, :target_origin and :approval_required (false for files.com or
+  # a name under it on port 443, and true for any other origin, such as a custom domain, an IP address or another port).
   # It returns true to continue at the target origin; another https:// origin in the same form (lowercase host, a port
   # only when it is not 443, no path) to continue there instead, which the SDK checks like the target; or false or nil
   # to raise the error. An error it raises stops the request. It cannot make a request continue from an error the SDK

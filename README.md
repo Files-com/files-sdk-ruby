@@ -215,6 +215,25 @@ Maximum number of retries. The default value is 3.
 Files.max_network_retries = 5
 ```
 
+#### Regional Relocation
+
+When a site must be reached through another host, Files.com answers with a lockout region mismatch that names that
+host. With `Files.region_policy` set to `:automatic`, the default, the SDK sends the same request again to
+the named host, within the same retry count, when the host is `files.com` or one of its subdomains over HTTPS on port
+443. This keeps the request's credentials and body within Files.com. The records and pages the request returns keep
+using that host, and other requests start at `Files.base_url`.
+
+Set `Files.region_handler` to decide each move. It receives a Hash with `:original_origin`, `:target_origin` and
+`:approval_required`, which is `true` for any origin outside Files.com, such as your site's custom domain. It returns
+`true` to continue at the target, or `false` or `nil` to raise `Files::LockoutRegionMismatchError`. Set
+`Files.region_policy = :disabled` to handle mismatches yourself.
+
+```ruby title="Example setting"
+Files.region_handler = lambda do |event|
+  !event[:approval_required] || event[:target_origin] == "https://files.example.com"
+end
+```
+
 ## Sort and Filter
 
 Several of the Files.com API resources have list operations that return multiple instances of the

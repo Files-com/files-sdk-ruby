@@ -12,11 +12,6 @@ module Files
     USE_GLOBAL = Object.new.freeze
     private_constant :USE_GLOBAL
 
-    # Local and Files.com development domains. A lockout region mismatch moves a request to an https:// origin on one
-    # of these, or on a name under one, only with Files.region_handler's approval.
-    DEVELOPMENT_DOMAINS = %w[localhost local filesrails.test files.test].freeze
-    private_constant :DEVELOPMENT_DOMAINS
-
     # Creates a client that sends requests through +conn+, or through a new default connection when +conn+ is nil.
     #
     # By default the client logs its ordinary API requests, responses and errors through the library-wide Files.logger and
@@ -651,8 +646,8 @@ module Files
     # The HTTPS origin data.host names and whether continuing there needs the region handler's approval, or nil when
     # data.host is not a plain origin. It may be a host name, with or without a port, or an https:// origin whose path
     # is empty or "/"; credentials, a query, a fragment, a path, another scheme, spaces or backslashes are refused.
-    # Without approval the request continues only to a DNS name on port 443: an IP address, a local or Files.com
-    # development name (DEVELOPMENT_DOMAINS, or a name without a dot) or another port needs the handler to allow it.
+    # Without approval the request continues only to files.com or a name under it on port 443, which keeps its
+    # credentials and body within Files.com. Any other origin needs the handler to allow it.
     private def region_target(host)
       return unless host.is_a?(String) && !host.match?(/[[:space:][:cntrl:]\\]/)
 
@@ -665,8 +660,8 @@ module Files
       ip_address = name.match?(/\A\[[0-9a-f:.]+\]\z/) || name.match?(/\A\d{1,3}(\.\d{1,3}){3}\z/)
       return unless port.between?(1, 65_535) && (ip_address || dns_name?(name))
 
-      local = ip_address || !name.include?(".") || DEVELOPMENT_DOMAINS.any? { |domain| name == domain || name.end_with?(".#{domain}") }
-      [ https_origin(name, port), local || port != 443 ]
+      files_com = name == "files.com" || name.end_with?(".files.com")
+      [ https_origin(name, port), !files_com || port != 443 ]
     rescue Addressable::URI::InvalidURIError, ArgumentError
       nil
     end
