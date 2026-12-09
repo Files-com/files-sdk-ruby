@@ -56,7 +56,7 @@ module Files
       @attributes[:allowed_ips] = value
     end
 
-    # Comma-delimited list of user IDs who are group administrators (separated by commas)
+    # Comma-delimited list of Group Admin user IDs. These users are also group members and are included in `user_ids`.
     # @return [String, nil] the field value, or nil when absent.
     def admin_ids
       @attributes[:admin_ids]
@@ -82,7 +82,7 @@ module Files
       @attributes[:notes] = value
     end
 
-    # Comma-delimited list of user IDs who belong to this group (separated by commas)
+    # Comma-delimited list of user IDs who belong to this group, including all Group Admins.
     # @return [String, nil] the field value, or nil when absent.
     def user_ids
       @attributes[:user_ids]
@@ -255,8 +255,8 @@ module Files
     #
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [String] notes Group notes.
-    # @option params [String] user_ids A list of user ids. If sent as a string, should be comma-delimited.
-    # @option params [String] admin_ids A list of group admin user ids. If sent as a string, should be comma-delimited.
+    # @option params [String] user_ids A list of group member user IDs. Users listed in `admin_ids` are also members, even if omitted from this list. If sent as a string, use a comma-delimited list.
+    # @option params [String] admin_ids A list of Group Admin user IDs. Each listed user is also a group member and receives the group's access, even if omitted from `user_ids`. If sent as a string, use a comma-delimited list.
     # @option params [Integer] ai_assistant_personality_id AI Assistant Personality ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user or Partner assignment overrides it.
     # @option params [Boolean] ftp_permission If true, users in this group can use FTP to login.  This will override a false value of `ftp_permission` on the user level.
     # @option params [Boolean] sftp_permission If true, users in this group can use SFTP to login.  This will override a false value of `sftp_permission` on the user level.
@@ -410,8 +410,8 @@ module Files
     #
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [String] notes Group notes.
-    # @option params [String] user_ids A list of user ids. If sent as a string, should be comma-delimited.
-    # @option params [String] admin_ids A list of group admin user ids. If sent as a string, should be comma-delimited.
+    # @option params [String] user_ids A list of group member user IDs. Users listed in `admin_ids` are also members, even if omitted from this list. If sent as a string, use a comma-delimited list.
+    # @option params [String] admin_ids A list of Group Admin user IDs. Each listed user is also a group member and receives the group's access, even if omitted from `user_ids`. If sent as a string, use a comma-delimited list.
     # @option params [Integer] ai_assistant_personality_id AI Assistant Personality ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user or Partner assignment overrides it.
     # @option params [Boolean] ftp_permission If true, users in this group can use FTP to login.  This will override a false value of `ftp_permission` on the user level.
     # @option params [Boolean] sftp_permission If true, users in this group can use SFTP to login.  This will override a false value of `sftp_permission` on the user level.
@@ -454,8 +454,8 @@ module Files
     # @param id [Integer] Group ID.
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [String] notes Group notes.
-    # @option params [String] user_ids A list of user ids. If sent as a string, should be comma-delimited.
-    # @option params [String] admin_ids A list of group admin user ids. If sent as a string, should be comma-delimited.
+    # @option params [String] user_ids A list of group member user IDs. Users listed in `admin_ids` are also members, even if omitted from this list. If sent as a string, use a comma-delimited list.
+    # @option params [String] admin_ids A list of Group Admin user IDs. Each listed user is also a group member and receives the group's access, even if omitted from `user_ids`. If sent as a string, use a comma-delimited list.
     # @option params [Integer] ai_assistant_personality_id AI Assistant Personality ID assigned to this Group, if any. Users in the Group inherit it unless a direct per-user or Partner assignment overrides it.
     # @option params [Boolean] ftp_permission If true, users in this group can use FTP to login.  This will override a false value of `ftp_permission` on the user level.
     # @option params [Boolean] sftp_permission If true, users in this group can use SFTP to login.  This will override a false value of `sftp_permission` on the user level.
