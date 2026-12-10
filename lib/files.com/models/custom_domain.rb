@@ -95,6 +95,19 @@ module Files
       @attributes[:destination] = value
     end
 
+    # Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
+    # @return [Array<String>, nil] the field value, or nil when absent.
+    def s3_cors_allowed_origins
+      @attributes[:s3_cors_allowed_origins]
+    end
+
+    # Changes the local field value. Call {#save} to persist changes.
+    # @param value [Array<String>, nil] the new field value.
+    # @return [Array<String>, nil] the assigned value.
+    def s3_cors_allowed_origins=(value)
+      @attributes[:s3_cors_allowed_origins] = value
+    end
+
     # Current DNS verification status.
     # @return [String, nil] the field value, or nil when absent.
     def dns_status
@@ -178,6 +191,7 @@ module Files
     # @option params [Boolean] available_to_all_workspaces Allow all workspaces to use this default-workspace Custom Domain.
     # @option params [Integer] workspace_id Workspace ID (0 for the default workspace).
     # @option params [String] destination Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+    # @option params [Array<String>] s3_cors_allowed_origins Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
     # @option params [Integer] folder_behavior_id Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
     # @option params [Integer] ssl_certificate_id Current SSL certificate ID.
     # @option params [String] domain Customer-owned domain name.
@@ -193,6 +207,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: available_to_all_workspaces must be a single value, not #{params[:available_to_all_workspaces].class}") if [ Array, Hash ].any? { |klass| params[:available_to_all_workspaces].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: destination must be an String") if !params[:destination].nil? and !params[:destination].is_a?(String)
+      raise InvalidParameterError.new("Bad parameter: s3_cors_allowed_origins must be an Array") if !params[:s3_cors_allowed_origins].nil? and !params[:s3_cors_allowed_origins].is_a?(Array)
       raise InvalidParameterError.new("Bad parameter: folder_behavior_id must be an Integer") if !params[:folder_behavior_id].nil? and !params[:folder_behavior_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: ssl_certificate_id must be an Integer") if !params[:ssl_certificate_id].nil? and !params[:ssl_certificate_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: domain must be an String") if !params[:domain].nil? and !params[:domain].is_a?(String)
@@ -309,6 +324,7 @@ module Files
     # @option params [Boolean] available_to_all_workspaces Allow all workspaces to use this default-workspace Custom Domain.
     # @option params [Integer] workspace_id Workspace ID (0 for the default workspace).
     # @option params [String] destination Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+    # @option params [Array<String>] s3_cors_allowed_origins Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
     # @option params [Integer] folder_behavior_id Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
     # @option params [Integer] ssl_certificate_id Current SSL certificate ID.
     # @option params [String] domain Required. Customer-owned domain name.
@@ -321,6 +337,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: available_to_all_workspaces must be a single value, not #{params[:available_to_all_workspaces].class}") if [ Array, Hash ].any? { |klass| params[:available_to_all_workspaces].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: destination must be an String") if !params[:destination].nil? and !params[:destination].is_a?(String)
+      raise InvalidParameterError.new("Bad parameter: s3_cors_allowed_origins must be an Array") if !params[:s3_cors_allowed_origins].nil? and !params[:s3_cors_allowed_origins].is_a?(Array)
       raise InvalidParameterError.new("Bad parameter: folder_behavior_id must be an Integer") if !params[:folder_behavior_id].nil? and !params[:folder_behavior_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: ssl_certificate_id must be an Integer") if !params[:ssl_certificate_id].nil? and !params[:ssl_certificate_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: domain must be an String") if !params[:domain].nil? and !params[:domain].is_a?(String)
@@ -359,6 +376,7 @@ module Files
     # @option params [Boolean] available_to_all_workspaces Allow all workspaces to use this default-workspace Custom Domain.
     # @option params [Integer] workspace_id Workspace ID (0 for the default workspace).
     # @option params [String] destination Where this custom domain routes. Can be `site_alias`, `public_hosting`, `s3_endpoint`, `file_content`, or `unassigned` (not routing traffic). Each Site can have one File Content domain in its default workspace. It applies to the whole Site and uses the Site's existing dedicated HTTPS IPs. Set to `unassigned` automatically when a bound `public_hosting` folder behavior is deleted, and can be set manually via the API for any reason.
+    # @option params [Array<String>] s3_cors_allowed_origins Exact HTTP or HTTPS origins allowed to make cross-origin S3 requests on this custom domain. Requires destination s3_endpoint. Include nondefault ports when needed. Wildcards and null origins are not supported. An unset or empty list disables CORS.
     # @option params [Integer] folder_behavior_id Public Hosting behavior ID when this domain routes to a specific Public Hosting behavior.  Preserved as historical context when `destination` becomes `unassigned`.
     # @option params [Integer] ssl_certificate_id Current SSL certificate ID.
     # @option params [String] domain Customer-owned domain name.
@@ -374,6 +392,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: available_to_all_workspaces must be a single value, not #{params[:available_to_all_workspaces].class}") if [ Array, Hash ].any? { |klass| params[:available_to_all_workspaces].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: destination must be an String") if !params[:destination].nil? and !params[:destination].is_a?(String)
+      raise InvalidParameterError.new("Bad parameter: s3_cors_allowed_origins must be an Array") if !params[:s3_cors_allowed_origins].nil? and !params[:s3_cors_allowed_origins].is_a?(Array)
       raise InvalidParameterError.new("Bad parameter: folder_behavior_id must be an Integer") if !params[:folder_behavior_id].nil? and !params[:folder_behavior_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: ssl_certificate_id must be an Integer") if !params[:ssl_certificate_id].nil? and !params[:ssl_certificate_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: domain must be an String") if !params[:domain].nil? and !params[:domain].is_a?(String)
