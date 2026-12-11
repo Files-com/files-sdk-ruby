@@ -114,6 +114,32 @@ module Files
       @attributes[:fingerprint_sha256] = value
     end
 
+    # SSH public key type. Not available while a key is being generated or if the key cannot be parsed.
+    # @return [String, nil] the field value, or nil when absent.
+    def key_type
+      @attributes[:key_type]
+    end
+
+    # Changes the local field value. Call {#save} to persist changes.
+    # @param value [String, nil] the new field value.
+    # @return [String, nil] the assigned value.
+    def key_type=(value)
+      @attributes[:key_type] = value
+    end
+
+    # SSH public key size in bits. Not available while a key is being generated or if the key cannot be parsed.
+    # @return [Integer, nil] the field value, or nil when absent.
+    def key_size
+      @attributes[:key_size]
+    end
+
+    # Changes the local field value. Call {#save} to persist changes.
+    # @param value [Integer, nil] the new field value.
+    # @return [Integer, nil] the assigned value.
+    def key_size=(value)
+      @attributes[:key_size] = value
+    end
+
     # Only returned when generating keys. Can be invalid, not_generated, generating, complete
     # @return [String, nil] the field value, or nil when absent.
     def status
