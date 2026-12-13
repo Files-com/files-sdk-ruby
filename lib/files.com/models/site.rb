@@ -1018,7 +1018,7 @@ module Files
       @attributes[:smtp_username]
     end
 
-    # Session expiry in minutes
+    # Session expiry in minutes, from 15 to 10080. Set to null to use the default.
     # @return [Integer, nil] the field value, or nil when absent.
     def session_expiry_minutes
       @attributes[:session_expiry_minutes]
@@ -1279,7 +1279,7 @@ module Files
     # @option params [Boolean] file_activity_events_enabled If true, file operations produce file_action.activity.v1 EventChannel events in all workspaces. Defaults to false; subscription filters and workspace access still control delivery.
     # @option params [String] username_display How usernames are displayed in the web UI. Can be `username_only`, `full_name_only`, `full_name_username`, `full_name_company`, or `full_name_username_company`.
     # @option params [String] integration_centric_remote_server_admin_access Administrator access to user-owned Remote Servers in every Workspace: always_visible (default), never_visible, user_choice_default_visible, or user_choice_default_personal. Forced modes override owner preferences; choice modes use the preference or their default.
-    # @option params [Integer] session_expiry_minutes Session expiry in minutes
+    # @option params [Integer] session_expiry_minutes Session expiry in minutes, from 15 to 10080. Set to null to use the default.
     # @option params [Boolean] legacy_pairing_enabled Allow legacy app pairing in all workspaces? Disabled for new sites; existing sites remain enabled until changed. Disabling blocks new pairing exchanges without revoking existing app credentials or affecting OAuth sign-in. Site administrators can re-enable it.
     # @option params [Boolean] ssl_required Is SSL required?  Disabling this is insecure.
     # @option params [Boolean] ftp_tls_session_reuse_required Require TLS-protected FTP data connections to reuse the control connection TLS session? Applies to all workspaces.
