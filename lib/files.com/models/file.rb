@@ -11,12 +11,11 @@ module Files
     # @return [String, nil] IO mode supplied when this remote file was opened.
     attr_reader :mode
 
-    WINDOWS_DEVICE_NAMES = [
-      "CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$",
-      "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9", "COM\u00b9", "COM\u00b2", "COM\u00b3",
-      "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9", "LPT\u00b9", "LPT\u00b2", "LPT\u00b3"
-    ].freeze
-    private_constant :WINDOWS_DEVICE_NAMES
+    # A name Windows reserves for a device, in any case, with any spaces after
+    # it, then anything after a dot or a colon, such as the extension in
+    # NUL.txt. The same pattern is in every Files.com SDK.
+    WINDOWS_DEVICE_NAME = /\A(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|(?:COM|LPT)[0-9\u00b9\u00b2\u00b3]) *([.:].*)?\z/im
+    private_constant :WINDOWS_DEVICE_NAME
 
     def self.binread(name, *args)
       new(name).read(*args)
@@ -60,7 +59,8 @@ module Files
     # @param transfer [Boolean, Hash, Files::Transfer::Options, Files::Transfer::Job, nil] adaptive options or a shared job.
     # @param progress [#call, nil] progress callback; requires transfer.
     # @return [void]
-    # @raise [Files::InvalidParameterError] if the default name is unsafe on Windows; supply local_path explicitly.
+    # @raise [Files::InvalidParameterError] if, on Windows, local_path names a device such as NUL, or local_path is
+    #   omitted and the remote basename is not a valid local file name.
     # @raise [StandardError] if the transfer or local write fails.
     # With transfer:, the download is adaptive, and can report progress (see #download_file).
     def self.download_file(path, local_path = nil, progress: nil, transfer: nil, check_download_modification_time: nil)
@@ -83,6 +83,7 @@ module Files
     def self.resume_download(checkpoint, destination = nil, options = {}, progress: nil, transfer: true)
       raise InvalidParameterError, "Bad parameter: checkpoint must be a Files::Transfer::Checkpoint" unless checkpoint.is_a?(Transfer::Checkpoint)
 
+      check_local_destination(checkpoint.local_path) if checkpoint.direction == :download && checkpoint.local_path
       Transfer::Job.using(transfer) { |job| Transfer::DownloadCoordinator.resume(job, checkpoint, destination, options, progress: progress) }
     end
 
@@ -134,7 +135,7 @@ module Files
       # On Windows a colon makes the name a drive-relative path or an NTFS
       # stream, which can write outside the working directory or onto another
       # file, and a device name such as NUL writes to the device instead of a file.
-      raise InvalidParameterError.new("Bad parameter: local_path is required because #{name.inspect} is not a valid local file name") if Gem.win_platform? && (name.include?(":") || windows_device_name?(name))
+      raise InvalidParameterError.new("Bad parameter: local_path is required because \"#{name}\" is not a valid file name on this computer") if Gem.win_platform? && (name.include?(":") || windows_device_name?(name))
 
       name
     end
@@ -144,10 +145,19 @@ module Files
     # file on others, so Windows decides those names: it resolves a device to
     # a //./ path.
     private_class_method def self.windows_device_name?(name)
-      base = name.split(".", 2).first.to_s.sub(/ +\z/, "")
-      return false unless WINDOWS_DEVICE_NAMES.include?(base.upcase)
+      match = WINDOWS_DEVICE_NAME.match(name.encode(Encoding::UTF_8, invalid: :replace, undef: :replace))
+      return false unless match
 
-      base == name || ::File.absolute_path(name).start_with?("//./")
+      match[1].nil? || ::File.absolute_path(name).start_with?("//./")
+    end
+
+    # On Windows a local path whose last component is a device name, such as
+    # NUL or COM1, writes to the device instead of a file.
+    private_class_method def self.check_local_destination(local_path)
+      return unless Gem.win_platform?
+
+      name = ::File.basename(local_path.to_s)
+      raise InvalidParameterError.new("Bad parameter: \"#{local_path}\" is not a valid file name on this computer: Windows reserves \"#{name}\" for a device") if windows_device_name?(name)
     end
 
     private_class_method def self.underscore_destination_path(root, id, relative_path = nil)
@@ -748,12 +758,14 @@ module Files
     # @param transfer [Boolean, Hash, Files::Transfer::Options, Files::Transfer::Job, nil] adaptive options or a shared job.
     # @param progress [#call, nil] progress callback; requires transfer.
     # @return [void]
+    # @raise [Files::InvalidParameterError] if, on Windows, output_file names a device such as NUL.
     # @raise [StandardError] if the transfer or local write fails.
     # With transfer: (as for File.upload_file), the download is adaptive: when storage binds the file's version, its
     # ranges are fetched concurrently and written in order, and progress, a callable, is called on this thread after
     # each write with total_bytes (nil until known), written_bytes, elapsed_seconds and bytes_per_second. Anything it
     # raises ends the download. progress needs transfer:. See docs/file.md.
     def download_file(output_file, progress: nil, transfer: nil, check_download_modification_time: nil)
+      self.class.send(:check_local_destination, output_file)
       check_download_modification_time = Transfer::DownloadDate.enabled(@options, check_download_modification_time)
       return Transfer::Job.using(transfer) { |job| Transfer::DownloadCoordinator.download_file(job, self, output_file, progress: progress, check_download_modification_time: check_download_modification_time) } if transfer
       raise InvalidParameterError, "Bad parameter: progress needs transfer" if progress
