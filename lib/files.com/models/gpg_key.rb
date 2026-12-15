@@ -108,6 +108,32 @@ module Files
       @attributes[:user_id] = value
     end
 
+    # Key generation status. Only returned for generated keys.
+    # @return [String, nil] the field value, or nil when absent.
+    def status
+      @attributes[:status]
+    end
+
+    # Changes the local field value. Call {#save} to persist changes.
+    # @param value [String, nil] the new field value.
+    # @return [String, nil] the assigned value.
+    def status=(value)
+      @attributes[:status] = value
+    end
+
+    # Key generation error message. Only returned for generated keys.
+    # @return [String, nil] the field value, or nil when absent.
+    def status_message
+      @attributes[:status_message]
+    end
+
+    # Changes the local field value. Call {#save} to persist changes.
+    # @param value [String, nil] the new field value.
+    # @return [String, nil] the assigned value.
+    def status_message=(value)
+      @attributes[:status_message] = value
+    end
+
     # MD5 hash of the GPG public key
     # @return [String, nil] the field value, or nil when absent.
     def public_key_md5
@@ -264,6 +290,19 @@ module Files
       @attributes[:generate_email] = value
     end
 
+    # Type of key pair to generate. `rsa` is an RSA-4096 key pair and is the default. `gnupg_hybrid` is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. `rfc9980` is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
+    # @return [String, nil] the field value, or nil when absent.
+    def generate_key_type
+      @attributes[:generate_key_type]
+    end
+
+    # Changes the local field value. Call {#save} to persist changes.
+    # @param value [String, nil] the new field value.
+    # @return [String, nil] the assigned value.
+    def generate_key_type=(value)
+      @attributes[:generate_key_type] = value
+    end
+
     # Update GPG Key
     #
     # @param params [Hash] API parameters, keyed by Symbol.
@@ -417,6 +456,7 @@ module Files
     # @option params [Boolean] generate_keypair If true, generate a new GPG key pair. Can not be used with `public_key`/`private_key`
     # @option params [String] generate_full_name Full name of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
     # @option params [String] generate_email Email address of the key owner. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
+    # @option params [String] generate_key_type Type of key pair to generate. `rsa` is an RSA-4096 key pair and is the default. `gnupg_hybrid` is a GnuPG post-quantum key pair with an ML-KEM hybrid encryption subkey. `rfc9980` is an RFC 9980 post-quantum key pair with an ML-KEM-768+X25519 encryption subkey. Used for the generation of the key. Will be ignored if `generate_keypair` is false.
     # @param options [Hash] Request configuration; see {Files::Api.send_request}.
     # @return [Files::GpgKey] the returned record.
     # @raise [Files::MissingParameterError] if a required parameter is missing.
@@ -434,6 +474,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: generate_keypair must be a single value, not #{params[:generate_keypair].class}") if [ Array, Hash ].any? { |klass| params[:generate_keypair].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: generate_full_name must be an String") if !params[:generate_full_name].nil? and !params[:generate_full_name].is_a?(String)
       raise InvalidParameterError.new("Bad parameter: generate_email must be an String") if !params[:generate_email].nil? and !params[:generate_email].is_a?(String)
+      raise InvalidParameterError.new("Bad parameter: generate_key_type must be an String") if !params[:generate_key_type].nil? and !params[:generate_key_type].is_a?(String)
       raise MissingParameterError.new("Parameter missing: name") if params[:name].nil?
 
       response, options = Api.send_request("/gpg_keys", :post, params, options) { |reply| reply.require_object("GpgKey") }
