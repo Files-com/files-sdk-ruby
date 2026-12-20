@@ -523,6 +523,12 @@ module Files
       @attributes[:email]
     end
 
+    # Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
+    # @return [Boolean, nil] the field value, or nil when absent.
+    def exavault_api_available
+      @attributes[:exavault_api_available]
+    end
+
     # Are FedRAMP security restrictions enabled for this site?
     # @return [Boolean, nil] the field value, or nil when absent.
     def fedramp
@@ -1345,6 +1351,7 @@ module Files
     # @option params [Boolean] users_can_create_api_keys Allow users to create their own API keys?
     # @option params [Boolean] users_can_create_ssh_keys Allow users to create their own SSH keys?
     # @option params [Boolean] show_user_notifications_log_in_link Show log in link in user notifications?
+    # @option params [Boolean] exavault_api_available Allow the legacy ExaVault v1.2 and v2.0 APIs across all Workspaces. Only Files.com can enable them. Site Administrators can disable them permanently; once disabled, nobody can re-enable them. New sites default to disabled.
     # @option params [String] sftp_host_key_type Sftp Host Key Type
     # @option params [Integer] active_sftp_host_key_id Id of the currently selected custom SFTP Host Key
     # @option params [Array<Integer>] active_sftp_host_key_ids Ids of the selected custom SFTP Host Keys
@@ -1535,6 +1542,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: users_can_create_api_keys must be a single value, not #{params[:users_can_create_api_keys].class}") if [ Array, Hash ].any? { |klass| params[:users_can_create_api_keys].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: users_can_create_ssh_keys must be a single value, not #{params[:users_can_create_ssh_keys].class}") if [ Array, Hash ].any? { |klass| params[:users_can_create_ssh_keys].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: show_user_notifications_log_in_link must be a single value, not #{params[:show_user_notifications_log_in_link].class}") if [ Array, Hash ].any? { |klass| params[:show_user_notifications_log_in_link].is_a?(klass) }
+      raise InvalidParameterError.new("Bad parameter: exavault_api_available must be a single value, not #{params[:exavault_api_available].class}") if [ Array, Hash ].any? { |klass| params[:exavault_api_available].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: sftp_host_key_type must be an String") if !params[:sftp_host_key_type].nil? and !params[:sftp_host_key_type].is_a?(String)
       raise InvalidParameterError.new("Bad parameter: active_sftp_host_key_id must be an Integer") if !params[:active_sftp_host_key_id].nil? and !params[:active_sftp_host_key_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: active_sftp_host_key_ids must be an Array") if !params[:active_sftp_host_key_ids].nil? and !params[:active_sftp_host_key_ids].is_a?(Array)
