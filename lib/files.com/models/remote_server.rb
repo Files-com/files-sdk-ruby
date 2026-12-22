@@ -56,7 +56,7 @@ module Files
       @attributes[:authentication_method] = value
     end
 
-    # Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+    # Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
     # @return [String, nil] the field value, or nil when absent.
     def hostname
       @attributes[:hostname]
@@ -654,7 +654,7 @@ module Files
       @attributes[:sharepoint_site_url] = value
     end
 
-    # Azure Blob Storage: Account name
+    # Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
     # @return [String, nil] the field value, or nil when absent.
     def azure_blob_storage_account
       @attributes[:azure_blob_storage_account]
@@ -693,7 +693,7 @@ module Files
       @attributes[:azure_blob_storage_hierarchical_namespace] = value
     end
 
-    # Azure Blob Storage: Custom DNS suffix
+    # Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
     # @return [String, nil] the field value, or nil when absent.
     def azure_blob_storage_dns_suffix
       @attributes[:azure_blob_storage_dns_suffix]
@@ -706,7 +706,7 @@ module Files
       @attributes[:azure_blob_storage_dns_suffix] = value
     end
 
-    # Azure Files: Storage Account name
+    # Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
     # @return [String, nil] the field value, or nil when absent.
     def azure_files_storage_account
       @attributes[:azure_files_storage_account]
@@ -732,7 +732,7 @@ module Files
       @attributes[:azure_files_storage_share_name] = value
     end
 
-    # Azure Files: Custom DNS suffix
+    # Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
     # @return [String, nil] the field value, or nil when absent.
     def azure_files_storage_dns_suffix
       @attributes[:azure_files_storage_dns_suffix]
@@ -758,7 +758,7 @@ module Files
       @attributes[:s3_compatible_bucket] = value
     end
 
-    # S3-compatible: endpoint
+    # S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
     # @return [String, nil] the field value, or nil when absent.
     def s3_compatible_endpoint
       @attributes[:s3_compatible_endpoint]
@@ -940,7 +940,7 @@ module Files
       @attributes[:direct_transfer_available] = value
     end
 
-    # Route traffic to outbound on a files-agent
+    # Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
     # @return [Integer, nil] the field value, or nil when absent.
     def outbound_agent_id
       @attributes[:outbound_agent_id]
@@ -1018,7 +1018,7 @@ module Files
       @attributes[:cloudflare_access_key] = value
     end
 
-    # Cloudflare: endpoint
+    # Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
     # @return [String, nil] the field value, or nil when absent.
     def cloudflare_endpoint
       @attributes[:cloudflare_endpoint]
@@ -1446,19 +1446,19 @@ module Files
     # @option params [String] wasabi_secret_key Wasabi: Secret Key
     # @option params [Boolean] allow_relative_paths Allow relative paths in SFTP. If true, paths will not be forced to be absolute, allowing operations relative to the user's home directory.
     # @option params [String] aws_access_key AWS Access Key.
-    # @option params [String] azure_blob_storage_account Azure Blob Storage: Account name
+    # @option params [String] azure_blob_storage_account Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
     # @option params [String] azure_blob_storage_container Azure Blob Storage: Container name
-    # @option params [String] azure_blob_storage_dns_suffix Azure Blob Storage: Custom DNS suffix
+    # @option params [String] azure_blob_storage_dns_suffix Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
     # @option params [Boolean] azure_blob_storage_hierarchical_namespace Azure Blob Storage: Does the storage account has hierarchical namespace feature enabled?
-    # @option params [String] azure_files_storage_account Azure Files: Storage Account name
-    # @option params [String] azure_files_storage_dns_suffix Azure Files: Custom DNS suffix
+    # @option params [String] azure_files_storage_account Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
+    # @option params [String] azure_files_storage_dns_suffix Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
     # @option params [String] azure_files_storage_share_name Azure Files:  Storage Share name
     # @option params [String] backblaze_b2_bucket Backblaze B2 Cloud Storage: Bucket name
     # @option params [String] backblaze_b2_s3_endpoint Backblaze B2 Cloud Storage: S3 Endpoint
     # @option params [String] buffer_uploads If set to always, uploads to this server will be uploaded first to Files.com before being sent to the remote server. This can improve performance in certain access patterns, such as high-latency connections.  It will cause data to be temporarily stored in Files.com. If set to auto, we will perform this optimization if we believe it to be a benefit in a given situation.
     # @option params [String] cloudflare_access_key Cloudflare: Access Key.
     # @option params [String] cloudflare_bucket Cloudflare: Bucket name
-    # @option params [String] cloudflare_endpoint Cloudflare: endpoint
+    # @option params [String] cloudflare_endpoint Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
     # @option params [String] description Internal description for your reference
     # @option params [Boolean] dropbox_teams Dropbox: If true, list Team folders in root?
     # @option params [Boolean] enable_dedicated_ips `true` if remote server only accepts connections from dedicated IPs
@@ -1468,14 +1468,14 @@ module Files
     # @option params [String] files_agent_permission_set Agent file permissions: `read_only`, `write_only`, or `read_write`. Files.com writes this value as `permission_set` in the configuration file generated for this Remote Server. Setting it on Create or Update changes the generated file, not a running Agent. The Agent enforces the permissions in its local configuration file, controlled by the host's system administrator, and reports them at registration, replacing the stored value.
     # @option params [String] files_agent_root Agent local root path. Files.com writes this value as `root` in the configuration file generated for this Remote Server. Setting it on Create or Update changes the generated file, not a running Agent. The Agent enforces the root in its local configuration file, controlled by the host's system administrator, and reports it at registration, replacing the stored value.
     # @option params [String] files_agent_version Files.com Agent version reported by the Agent at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not update the running Agent.
-    # @option params [Integer] outbound_agent_id Route traffic to outbound on a files-agent
+    # @option params [Integer] outbound_agent_id Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
     # @option params [Integer] custom_domain_id Custom Domain ID whose dedicated IP addresses are selected when this Remote Server uses dedicated IPs. Must be available to this Remote Server's workspace. Requires enable_dedicated_ips and cannot be combined with an outbound Agent. Set to null to use the site's default dedicated IPs.
     # @option params [String] google_cloud_storage_authentication_method Google Cloud Storage: Authentication method. Can be json, hmac, or oauth.
     # @option params [String] google_cloud_storage_bucket Google Cloud Storage: Bucket Name
     # @option params [String] google_cloud_storage_oauth_scope Google Cloud Storage: OAuth scope. Can be https://www.googleapis.com/auth/devstorage.read_only or https://www.googleapis.com/auth/devstorage.read_write.
     # @option params [String] google_cloud_storage_project_id Google Cloud Storage: Project ID
     # @option params [String] google_cloud_storage_s3_compatible_access_key Google Cloud Storage: S3-compatible Access Key.
-    # @option params [String] hostname Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+    # @option params [String] hostname Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
     # @option params [String] linode_access_key Linode: Access Key
     # @option params [String] linode_bucket Linode: Bucket name
     # @option params [String] linode_region Linode: region
@@ -1491,7 +1491,7 @@ module Files
     # @option params [String] s3_bucket S3 bucket name
     # @option params [String] s3_compatible_access_key S3-compatible: Access Key
     # @option params [String] s3_compatible_bucket S3-compatible: Bucket name
-    # @option params [String] s3_compatible_endpoint S3-compatible: endpoint
+    # @option params [String] s3_compatible_endpoint S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
     # @option params [String] s3_compatible_region S3-compatible: region
     # @option params [Boolean] s3_compatible_virtual_hosted_style S3-compatible: If true, use virtual-hosted-style URLs instead of path-style URLs
     # @option params [String] s3_kms_key_id ARN of the AWS KMS key that encrypts files written to the bucket (SSE-KMS). Leave blank unless your bucket requires a specific key.
@@ -1778,19 +1778,19 @@ module Files
     # @option params [String] wasabi_secret_key Wasabi: Secret Key
     # @option params [Boolean] allow_relative_paths Allow relative paths in SFTP. If true, paths will not be forced to be absolute, allowing operations relative to the user's home directory.
     # @option params [String] aws_access_key AWS Access Key.
-    # @option params [String] azure_blob_storage_account Azure Blob Storage: Account name
+    # @option params [String] azure_blob_storage_account Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
     # @option params [String] azure_blob_storage_container Azure Blob Storage: Container name
-    # @option params [String] azure_blob_storage_dns_suffix Azure Blob Storage: Custom DNS suffix
+    # @option params [String] azure_blob_storage_dns_suffix Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
     # @option params [Boolean] azure_blob_storage_hierarchical_namespace Azure Blob Storage: Does the storage account has hierarchical namespace feature enabled?
-    # @option params [String] azure_files_storage_account Azure Files: Storage Account name
-    # @option params [String] azure_files_storage_dns_suffix Azure Files: Custom DNS suffix
+    # @option params [String] azure_files_storage_account Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
+    # @option params [String] azure_files_storage_dns_suffix Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
     # @option params [String] azure_files_storage_share_name Azure Files:  Storage Share name
     # @option params [String] backblaze_b2_bucket Backblaze B2 Cloud Storage: Bucket name
     # @option params [String] backblaze_b2_s3_endpoint Backblaze B2 Cloud Storage: S3 Endpoint
     # @option params [String] buffer_uploads If set to always, uploads to this server will be uploaded first to Files.com before being sent to the remote server. This can improve performance in certain access patterns, such as high-latency connections.  It will cause data to be temporarily stored in Files.com. If set to auto, we will perform this optimization if we believe it to be a benefit in a given situation.
     # @option params [String] cloudflare_access_key Cloudflare: Access Key.
     # @option params [String] cloudflare_bucket Cloudflare: Bucket name
-    # @option params [String] cloudflare_endpoint Cloudflare: endpoint
+    # @option params [String] cloudflare_endpoint Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
     # @option params [String] description Internal description for your reference
     # @option params [Boolean] dropbox_teams Dropbox: If true, list Team folders in root?
     # @option params [Boolean] enable_dedicated_ips `true` if remote server only accepts connections from dedicated IPs
@@ -1800,14 +1800,14 @@ module Files
     # @option params [String] files_agent_permission_set Agent file permissions: `read_only`, `write_only`, or `read_write`. Files.com writes this value as `permission_set` in the configuration file generated for this Remote Server. Setting it on Create or Update changes the generated file, not a running Agent. The Agent enforces the permissions in its local configuration file, controlled by the host's system administrator, and reports them at registration, replacing the stored value.
     # @option params [String] files_agent_root Agent local root path. Files.com writes this value as `root` in the configuration file generated for this Remote Server. Setting it on Create or Update changes the generated file, not a running Agent. The Agent enforces the root in its local configuration file, controlled by the host's system administrator, and reports it at registration, replacing the stored value.
     # @option params [String] files_agent_version Files.com Agent version reported by the Agent at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not update the running Agent.
-    # @option params [Integer] outbound_agent_id Route traffic to outbound on a files-agent
+    # @option params [Integer] outbound_agent_id Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
     # @option params [Integer] custom_domain_id Custom Domain ID whose dedicated IP addresses are selected when this Remote Server uses dedicated IPs. Must be available to this Remote Server's workspace. Requires enable_dedicated_ips and cannot be combined with an outbound Agent. Set to null to use the site's default dedicated IPs.
     # @option params [String] google_cloud_storage_authentication_method Google Cloud Storage: Authentication method. Can be json, hmac, or oauth.
     # @option params [String] google_cloud_storage_bucket Google Cloud Storage: Bucket Name
     # @option params [String] google_cloud_storage_oauth_scope Google Cloud Storage: OAuth scope. Can be https://www.googleapis.com/auth/devstorage.read_only or https://www.googleapis.com/auth/devstorage.read_write.
     # @option params [String] google_cloud_storage_project_id Google Cloud Storage: Project ID
     # @option params [String] google_cloud_storage_s3_compatible_access_key Google Cloud Storage: S3-compatible Access Key.
-    # @option params [String] hostname Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+    # @option params [String] hostname Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
     # @option params [String] linode_access_key Linode: Access Key
     # @option params [String] linode_bucket Linode: Bucket name
     # @option params [String] linode_region Linode: region
@@ -1823,7 +1823,7 @@ module Files
     # @option params [String] s3_bucket S3 bucket name
     # @option params [String] s3_compatible_access_key S3-compatible: Access Key
     # @option params [String] s3_compatible_bucket S3-compatible: Bucket name
-    # @option params [String] s3_compatible_endpoint S3-compatible: endpoint
+    # @option params [String] s3_compatible_endpoint S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
     # @option params [String] s3_compatible_region S3-compatible: region
     # @option params [Boolean] s3_compatible_virtual_hosted_style S3-compatible: If true, use virtual-hosted-style URLs instead of path-style URLs
     # @option params [String] s3_kms_key_id ARN of the AWS KMS key that encrypts files written to the bucket (SSE-KMS). Leave blank unless your bucket requires a specific key.
@@ -1985,19 +1985,19 @@ module Files
     # @option params [String] wasabi_secret_key Wasabi: Secret Key
     # @option params [Boolean] allow_relative_paths Allow relative paths in SFTP. If true, paths will not be forced to be absolute, allowing operations relative to the user's home directory.
     # @option params [String] aws_access_key AWS Access Key.
-    # @option params [String] azure_blob_storage_account Azure Blob Storage: Account name
+    # @option params [String] azure_blob_storage_account Azure Blob Storage: Account name. Changing this clears any saved credentials that are not provided with the change.
     # @option params [String] azure_blob_storage_container Azure Blob Storage: Container name
-    # @option params [String] azure_blob_storage_dns_suffix Azure Blob Storage: Custom DNS suffix
+    # @option params [String] azure_blob_storage_dns_suffix Azure Blob Storage: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
     # @option params [Boolean] azure_blob_storage_hierarchical_namespace Azure Blob Storage: Does the storage account has hierarchical namespace feature enabled?
-    # @option params [String] azure_files_storage_account Azure Files: Storage Account name
-    # @option params [String] azure_files_storage_dns_suffix Azure Files: Custom DNS suffix
+    # @option params [String] azure_files_storage_account Azure Files: Storage Account name. Changing this clears any saved credentials that are not provided with the change.
+    # @option params [String] azure_files_storage_dns_suffix Azure Files: Custom DNS suffix. Changing this clears any saved credentials that are not provided with the change.
     # @option params [String] azure_files_storage_share_name Azure Files:  Storage Share name
     # @option params [String] backblaze_b2_bucket Backblaze B2 Cloud Storage: Bucket name
     # @option params [String] backblaze_b2_s3_endpoint Backblaze B2 Cloud Storage: S3 Endpoint
     # @option params [String] buffer_uploads If set to always, uploads to this server will be uploaded first to Files.com before being sent to the remote server. This can improve performance in certain access patterns, such as high-latency connections.  It will cause data to be temporarily stored in Files.com. If set to auto, we will perform this optimization if we believe it to be a benefit in a given situation.
     # @option params [String] cloudflare_access_key Cloudflare: Access Key.
     # @option params [String] cloudflare_bucket Cloudflare: Bucket name
-    # @option params [String] cloudflare_endpoint Cloudflare: endpoint
+    # @option params [String] cloudflare_endpoint Cloudflare: endpoint. Changing this clears any saved credentials that are not provided with the change.
     # @option params [String] description Internal description for your reference
     # @option params [Boolean] dropbox_teams Dropbox: If true, list Team folders in root?
     # @option params [Boolean] enable_dedicated_ips `true` if remote server only accepts connections from dedicated IPs
@@ -2007,14 +2007,14 @@ module Files
     # @option params [String] files_agent_permission_set Agent file permissions: `read_only`, `write_only`, or `read_write`. Files.com writes this value as `permission_set` in the configuration file generated for this Remote Server. Setting it on Create or Update changes the generated file, not a running Agent. The Agent enforces the permissions in its local configuration file, controlled by the host's system administrator, and reports them at registration, replacing the stored value.
     # @option params [String] files_agent_root Agent local root path. Files.com writes this value as `root` in the configuration file generated for this Remote Server. Setting it on Create or Update changes the generated file, not a running Agent. The Agent enforces the root in its local configuration file, controlled by the host's system administrator, and reports it at registration, replacing the stored value.
     # @option params [String] files_agent_version Files.com Agent version reported by the Agent at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not update the running Agent.
-    # @option params [Integer] outbound_agent_id Route traffic to outbound on a files-agent
+    # @option params [Integer] outbound_agent_id Route traffic to outbound on a files-agent. Changing this clears any saved credentials that are not provided with the change. OAuth accounts must be reconnected after the change is saved.
     # @option params [Integer] custom_domain_id Custom Domain ID whose dedicated IP addresses are selected when this Remote Server uses dedicated IPs. Must be available to this Remote Server's workspace. Requires enable_dedicated_ips and cannot be combined with an outbound Agent. Set to null to use the site's default dedicated IPs.
     # @option params [String] google_cloud_storage_authentication_method Google Cloud Storage: Authentication method. Can be json, hmac, or oauth.
     # @option params [String] google_cloud_storage_bucket Google Cloud Storage: Bucket Name
     # @option params [String] google_cloud_storage_oauth_scope Google Cloud Storage: OAuth scope. Can be https://www.googleapis.com/auth/devstorage.read_only or https://www.googleapis.com/auth/devstorage.read_write.
     # @option params [String] google_cloud_storage_project_id Google Cloud Storage: Project ID
     # @option params [String] google_cloud_storage_s3_compatible_access_key Google Cloud Storage: S3-compatible Access Key.
-    # @option params [String] hostname Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent.
+    # @option params [String] hostname Hostname or IP address. For Agent Remote Servers, the Agent reports the hostname it connects from at each registration, replacing the stored value. This field is not included in the generated Agent configuration file. Setting it on Create or Update does not change the running Agent. Except for Agent Remote Servers, changing this clears any saved credentials that are not provided with the change.
     # @option params [String] linode_access_key Linode: Access Key
     # @option params [String] linode_bucket Linode: Bucket name
     # @option params [String] linode_region Linode: region
@@ -2030,7 +2030,7 @@ module Files
     # @option params [String] s3_bucket S3 bucket name
     # @option params [String] s3_compatible_access_key S3-compatible: Access Key
     # @option params [String] s3_compatible_bucket S3-compatible: Bucket name
-    # @option params [String] s3_compatible_endpoint S3-compatible: endpoint
+    # @option params [String] s3_compatible_endpoint S3-compatible: endpoint. Changing this clears any saved credentials that are not provided with the change.
     # @option params [String] s3_compatible_region S3-compatible: region
     # @option params [Boolean] s3_compatible_virtual_hosted_style S3-compatible: If true, use virtual-hosted-style URLs instead of path-style URLs
     # @option params [String] s3_kms_key_id ARN of the AWS KMS key that encrypts files written to the bucket (SSE-KMS). Leave blank unless your bucket requires a specific key.

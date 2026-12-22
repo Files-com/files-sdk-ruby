@@ -69,7 +69,7 @@ module Files
       @attributes[:name] = value
     end
 
-    # Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+    # Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http_auth_password is provided with the change.
     # @return [String, nil] the field value, or nil when absent.
     def uri
       @attributes[:uri]
@@ -328,7 +328,7 @@ module Files
     # @option params [String] default_mime_type Default mime type of the file attached to the encrypted message
     # @option params [Hash] additional_http_headers Additional HTTP Headers for outgoing message sent to this partner.
     # @option params [String] name The partner's formal AS2 name.
-    # @option params [String] uri Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+    # @option params [String] uri Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http_auth_password is provided with the change.
     # @option params [String] public_certificate Public certificate for AS2 Partner.  Note: This is the certificate for AS2 message security, not a certificate used for HTTPS authentication.
     # @option params [String] pkcs12 Base64-encoded PKCS#12 (.pfx or .p12) file containing the partner's public certificate. Provide this instead of public_certificate. Any private key in the file is discarded. A public-only file must contain exactly one certificate.
     # @option params [String] pkcs12_password Password for pkcs12. The file and password are used only for import; the extracted public certificate is stored as PEM.
@@ -474,7 +474,7 @@ module Files
     # @option params [Hash] additional_http_headers Additional HTTP Headers for outgoing message sent to this partner.
     # @option params [Integer] as2_station_id Required. ID of the AS2 Station associated with this partner.
     # @option params [String] name Required. The partner's formal AS2 name.
-    # @option params [String] uri Required. Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+    # @option params [String] uri Required. Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http_auth_password is provided with the change.
     # @option params [String] public_certificate Public certificate for AS2 Partner.  Note: This is the certificate for AS2 message security, not a certificate used for HTTPS authentication.
     # @option params [String] pkcs12 Base64-encoded PKCS#12 (.pfx or .p12) file containing the partner's public certificate. Provide this instead of public_certificate. Any private key in the file is discarded. A public-only file must contain exactly one certificate.
     # @option params [String] pkcs12_password Password for pkcs12. The file and password are used only for import; the extracted public certificate is stored as PEM.
@@ -519,7 +519,7 @@ module Files
     # @option params [String] default_mime_type Default mime type of the file attached to the encrypted message
     # @option params [Hash] additional_http_headers Additional HTTP Headers for outgoing message sent to this partner.
     # @option params [String] name The partner's formal AS2 name.
-    # @option params [String] uri Public URI where we will send the AS2 messages (via HTTP/HTTPS).
+    # @option params [String] uri Public URI where we will send the AS2 messages (via HTTP/HTTPS). Changing this clears the saved HTTP Authentication password unless http_auth_password is provided with the change.
     # @option params [String] public_certificate Public certificate for AS2 Partner.  Note: This is the certificate for AS2 message security, not a certificate used for HTTPS authentication.
     # @option params [String] pkcs12 Base64-encoded PKCS#12 (.pfx or .p12) file containing the partner's public certificate. Provide this instead of public_certificate. Any private key in the file is discarded. A public-only file must contain exactly one certificate.
     # @option params [String] pkcs12_password Password for pkcs12. The file and password are used only for import; the extracted public certificate is stored as PEM.
