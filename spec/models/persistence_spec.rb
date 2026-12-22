@@ -151,8 +151,16 @@ RSpec.describe "Saving and updating models" do
     expect(requests).to eq([ [ :backend, "key-b", "2" ], [ :workspace, "key-a", "1" ] ])
   end
 
-  it "saves a model that can only be updated with one PATCH to its path" do
+  it "saves a model that has a path with one PATCH, or a File that has an action with one POST" do
     client = stubbed_api_client do |stub|
+      stub.patch("/api/rest/v1/files/docs/a.txt") do |env|
+        requests << [ :patch, Faraday::Utils.parse_nested_query(env.body) ]
+        json_response(200, { path: "docs/a.txt", priority_color: "red" })
+      end
+      stub.post("/api/rest/v1/files/docs/a.txt") do |env|
+        requests << [ :post, Faraday::Utils.parse_nested_query(env.body) ]
+        json_response(201, { path: "docs/a.txt", size: 5 })
+      end
       stub.patch("/api/rest/v1/styles/team/reports") do
         requests << :patch
         json_response(200, { id: 5, path: "team/reports", logo_click_href: "https://example.test/" })
@@ -163,5 +171,18 @@ RSpec.describe "Saving and updating models" do
     expect(style.save).to be(true)
     expect(style.attributes).to eq(id: 5, path: "team/reports", logo_click_href: "https://example.test/")
     expect(requests).to eq([ :patch ])
+
+    requests.clear
+    file = Files::File.new({ path: "docs/a.txt" }, api_key: "key-a", client: client)
+    file.priority_color = "red"
+    expect(file.save).to be(true)
+    expect(file.attributes).to eq(path: "docs/a.txt", priority_color: "red")
+
+    upload = Files::File.new({ path: "docs/a.txt", action: "end", ref: "upload-1" }, api_key: "key-a", client: client)
+    expect(upload.save).to be(true)
+    expect(upload.attributes).to eq(path: "docs/a.txt", size: 5)
+    expect(requests).to eq([ [ :patch, { "path" => "docs/a.txt", "priority_color" => "red" } ],
+                             [ :post, { "path" => "docs/a.txt", "action" => "end", "ref" => "upload-1" } ] ]
+                          )
   end
 end

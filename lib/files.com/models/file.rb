@@ -2170,9 +2170,14 @@ module Files
     # @return [true] after the request succeeds.
     # @raise [Files::Error] if the API request fails.
     def save
-      new_obj = File.create(path, @attributes, @options)
-      @attributes = new_obj.attributes
-      @options = @options.merge(new_obj.options)
+      if @attributes[:action]
+        new_obj = File.create(path, @attributes, @options)
+        @attributes = new_obj.attributes
+        @options = @options.merge(new_obj.options)
+      else
+        update(@attributes)
+      end
+
       true
     end
 
