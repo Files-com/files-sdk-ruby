@@ -43,7 +43,7 @@ module Files
       @attributes[:allowed_ips] = value
     end
 
-    # Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+    # Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
     # @return [Boolean, nil] the field value, or nil when absent.
     def allow_credential_changes
       @attributes[:allow_credential_changes]
@@ -309,7 +309,7 @@ module Files
     # @option params [Integer] ai_assistant_personality_id AI Assistant Personality ID assigned to this Partner, if any. Users in the Partner inherit it unless a direct per-user assignment overrides it.
     # @option params [String] allowed_ips A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists.
     # @option params [Boolean] allow_bypassing_2fa_policies Allow Partner Admins to change Two-Factor Authentication requirements for Partner Users.
-    # @option params [Boolean] allow_credential_changes Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+    # @option params [Boolean] allow_credential_changes Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
     # @option params [Boolean] allow_providing_gpg_keys Allow Partner Admins to provide GPG keys.
     # @option params [Boolean] allow_user_creation Allow Partner Admins to create users.
     # @option params [Boolean] cc_emails_to_responsible_party When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
@@ -462,7 +462,7 @@ module Files
     # @option params [Integer] ai_assistant_personality_id AI Assistant Personality ID assigned to this Partner, if any. Users in the Partner inherit it unless a direct per-user assignment overrides it.
     # @option params [String] allowed_ips A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists.
     # @option params [Boolean] allow_bypassing_2fa_policies Allow Partner Admins to change Two-Factor Authentication requirements for Partner Users.
-    # @option params [Boolean] allow_credential_changes Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+    # @option params [Boolean] allow_credential_changes Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
     # @option params [Boolean] allow_providing_gpg_keys Allow Partner Admins to provide GPG keys.
     # @option params [Boolean] allow_user_creation Allow Partner Admins to create users.
     # @option params [Boolean] cc_emails_to_responsible_party When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
@@ -513,7 +513,7 @@ module Files
     # @option params [Integer] ai_assistant_personality_id AI Assistant Personality ID assigned to this Partner, if any. Users in the Partner inherit it unless a direct per-user assignment overrides it.
     # @option params [String] allowed_ips A list of allowed IPs for this Partner. Newline delimited. Partner User IP access is allowed when the IP matches the Partner, User, or Site allowed IP lists.
     # @option params [Boolean] allow_bypassing_2fa_policies Allow Partner Admins to change Two-Factor Authentication requirements for Partner Users.
-    # @option params [Boolean] allow_credential_changes Allow Partner Admins to change or reset credentials for users belonging to this Partner.
+    # @option params [Boolean] allow_credential_changes Allow Partner Admins to change usernames and email addresses, and change or reset credentials, for users belonging to this Partner.
     # @option params [Boolean] allow_providing_gpg_keys Allow Partner Admins to provide GPG keys.
     # @option params [Boolean] allow_user_creation Allow Partner Admins to create users.
     # @option params [Boolean] cc_emails_to_responsible_party When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.

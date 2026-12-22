@@ -988,7 +988,7 @@ module Files
       @attributes[:site_public_header]
     end
 
-    # SMTP server hostname or IP
+    # SMTP server hostname or IP. Changing this clears the saved password unless smtp_password is provided with the change.
     # @return [String, nil] the field value, or nil when absent.
     def smtp_address
       @attributes[:smtp_address]
@@ -1392,7 +1392,7 @@ module Files
     # @option params [String] login_help_text Login help text
     # @option params [Boolean] use_dedicated_ips_for_smtp If using custom SMTP, should we use dedicated IPs to deliver emails?
     # @option params [String] email_footer_custom_text Custom footer text for system-generated emails (as Markdown). Supports standard strftime date/time patterns like %Y (4-digit year), %m (month), %d (day).
-    # @option params [String] smtp_address SMTP server hostname or IP
+    # @option params [String] smtp_address SMTP server hostname or IP. Changing this clears the saved password unless smtp_password is provided with the change.
     # @option params [String] smtp_authentication SMTP server authentication type
     # @option params [String] smtp_from From address to use when mailing through custom SMTP
     # @option params [String] smtp_username SMTP server username
@@ -1416,7 +1416,7 @@ module Files
     # @option params [Boolean] login_page_background_image_delete If true, will delete the file stored in login_page_background_image
     # @option params [Boolean] disable_2fa_with_delay If set to true, we will begin the process of disabling 2FA on this site.
     # @option params [Boolean] redirect_old_subdomain If true, and if changing the site subdomain, then create a redirect from the previous Files.com subdomain to the new Files.com subdomain.
-    # @option params [String] smtp_password Password for SMTP server.
+    # @option params [String] smtp_password Password for SMTP server. Required when changing smtp_address if SMTP authentication is enabled.
     # @param options [Hash] Request configuration; see {Files::Api.send_request}.
     # @return [Files::Site] the returned record.
     # @raise [Files::MissingParameterError] if a required parameter is missing.
