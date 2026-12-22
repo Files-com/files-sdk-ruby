@@ -388,7 +388,7 @@ module Files
     end
 
     def self.rename(old_path, new_path)
-      FileAction.move(old_path, destination: new_path)
+      move(old_path, { destination: new_path })
     end
 
     # @raise [Files::NotImplementedError] this native operation is unsupported for remote files.
@@ -993,7 +993,7 @@ module Files
     end
 
     def mv(destination)
-      File.move(path, destination)
+      self.class.move(path, { destination: destination }, @options)
     end
 
     def pid(*_args)
@@ -1098,7 +1098,7 @@ module Files
     end
 
     def rename(destination)
-      File.rename(path, destination)
+      mv(destination)
     end
 
     # @raise [Files::NotImplementedError] this native operation is unsupported for remote files.

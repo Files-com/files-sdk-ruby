@@ -10,19 +10,33 @@ RSpec.describe Files::FileAction do
   it "returns copy and move actions on acceptance without polling" do
     client = stubbed_api_client do |stub|
       %w[copy move].each do |operation|
-        stub.post("/api/rest/v1/file_actions/#{operation}/reports/source.csv") do
-          requests << operation
+        stub.post("/api/rest/v1/file_actions/#{operation}/reports/source.csv") do |env|
+          requests << [ operation, Faraday::Utils.parse_nested_query(env.body)["destination"], env.request_headers["X-FilesAPI-Key"] ]
           json_response(200, { status: "pending", file_migration_id: 7 })
         end
       end
+      stub.get("/api/rest/v1/file_actions/metadata/archive") { json_response(200, { path: "archive", type: "directory" }) }
+      stub.get("/api/rest/v1/file_actions/metadata/renamed.csv") { json_response(404, { type: "not-found", 'http-code': 404 }) }
     end
 
-    %i[copy move].each do |operation|
-      action = Files::File.public_send(operation, "reports/source.csv", { destination: "archive/source.csv" }, api_key: "synthetic-action-key", client: client)
+    options = { api_key: "synthetic-action-key", client: client }
+    file = Files::File.new({ path: "reports/source.csv" }, options)
+    actions = %i[copy move].map { |operation| Files::File.public_send(operation, "reports/source.csv", { destination: "archive/source.csv" }, options) }
+    actions += %i[mv rename].map { |operation| file.public_send(operation, "archive/source.csv") }
+    actions.each do |action|
       expect(action).to be_a(described_class)
       expect(action.file_migration_id).to eq(7)
     end
-    expect(requests).to eq(%w[copy move])
+    expect(requests).to eq(%w[copy move move move].map { |operation| [ operation, "archive/source.csv", "synthetic-action-key" ] })
+
+    # FileUtils looks up only a single source's destination: a list always goes inside it.
+    { cp_r: "copy", mv: "move" }.each do |helper, operation|
+      requests.clear
+      [ [ "reports/source.csv", "renamed.csv" ], [ "reports/source.csv", "archive" ], [ "reports/source.csv", "/" ], [ [ "reports/source.csv" ], "missing" ] ].each do |source, destination|
+        Files::FileUtils.public_send(helper, source, destination, options)
+      end
+      expect(requests).to eq(%w[renamed.csv archive/source.csv /source.csv missing/source.csv].map { |destination| [ operation, destination, "synthetic-action-key" ] })
+    end
   end
 
   it "polls immediately through pending and processing, yielding each migration and returning completion" do

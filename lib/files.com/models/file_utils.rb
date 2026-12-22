@@ -29,9 +29,8 @@ module Files
     end
 
     def self.cp_r(src, dest, options = {})
-      src = [ src ] if src.is_a? String
-      src.each do |path|
-        FileAction.copy(path, { destination: dest }, options)
+      each_source_and_destination(src, dest, options) do |path, destination|
+        File.copy(path, { destination: destination }, options)
       end
     end
 
@@ -73,9 +72,8 @@ module Files
     end
 
     def self.mv(list, dir, options = {})
-      list = [ list ] if list.is_a? String
-      list.each do |path|
-        FileAction.move(path, { destination: dir }, options)
+      each_source_and_destination(list, dir, options) do |path, destination|
+        File.move(path, { destination: destination }, options)
       end
     end
 
@@ -114,6 +112,19 @@ module Files
 
     def self.touch(_list, _options = {})
       raise NotImplementedError
+    end
+
+    # As in Ruby's FileUtils, a list of sources, or a single source when dest is a folder, goes inside dest under each
+    # source's own name. Any other single source goes to dest itself.
+    private_class_method def self.each_source_and_destination(src, dest, options)
+      inside = !src.is_a?(String) || folder?(dest, options)
+      src = [ src ] if src.is_a? String
+      src.each { |path| yield path, inside ? ::File.join(dest, ::File.basename(path)) : dest }
+    end
+
+    # The API has no metadata for the site root, which is always a folder.
+    private_class_method def self.folder?(path, options)
+      PathUtil.normalize(path).empty? || (File.exist?(path, options) && File.directory?(path, options))
     end
   end
 end
