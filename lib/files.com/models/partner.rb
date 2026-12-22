@@ -186,7 +186,7 @@ module Files
       @attributes[:partner_admin_ids] = value
     end
 
-    # ID of the Partner Channel Template assigned to this Partner.
+    # First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
     # @return [Integer, nil] the field value, or nil when absent.
     def partner_channel_template_id
       @attributes[:partner_channel_template_id]
@@ -197,6 +197,19 @@ module Files
     # @return [Integer, nil] the assigned value.
     def partner_channel_template_id=(value)
       @attributes[:partner_channel_template_id] = value
+    end
+
+    # IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
+    # @return [Array<Integer>, nil] the field value, or nil when absent.
+    def partner_channel_template_ids
+      @attributes[:partner_channel_template_ids]
+    end
+
+    # Changes the local field value. Call {#save} to persist changes.
+    # @param value [Array<Integer>, nil] the new field value.
+    # @return [Array<Integer>, nil] the assigned value.
+    def partner_channel_template_ids=(value)
+      @attributes[:partner_channel_template_ids] = value
     end
 
     # This site's role for this Partner in Connected Sites relationships. `host` is a Partner this site configured. `guest` is a Partner created by approving another site's connection request; it has no root folder and cannot hold users, permissions, or Partner Channels, or host a connection. `host_and_guest` is a configured Partner that is also the guest side of a connection. Promote a `guest` Partner by setting this to `host_and_guest` together with a `root_folder`.
@@ -301,7 +314,8 @@ module Files
     # @option params [Boolean] allow_user_creation Allow Partner Admins to create users.
     # @option params [Boolean] cc_emails_to_responsible_party When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
     # @option params [String] notes Notes about this Partner.
-    # @option params [Integer] partner_channel_template_id ID of the Partner Channel Template assigned to this Partner.
+    # @option params [Integer] partner_channel_template_id First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+    # @option params [Array<Integer>] partner_channel_template_ids IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
     # @option params [Integer] responsible_group_id ID of the Group responsible for this Partner.
     # @option params [Integer] responsible_user_id ID of the User responsible for this Partner.
     # @option params [Boolean] show_partner_channel_home_page Show Partner users a simplified home page built from this Partner's Channels.
@@ -327,6 +341,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: cc_emails_to_responsible_party must be a single value, not #{params[:cc_emails_to_responsible_party].class}") if [ Array, Hash ].any? { |klass| params[:cc_emails_to_responsible_party].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: notes must be an String") if !params[:notes].nil? and !params[:notes].is_a?(String)
       raise InvalidParameterError.new("Bad parameter: partner_channel_template_id must be an Integer") if !params[:partner_channel_template_id].nil? and !params[:partner_channel_template_id].is_a?(Integer)
+      raise InvalidParameterError.new("Bad parameter: partner_channel_template_ids must be an Array") if !params[:partner_channel_template_ids].nil? and !params[:partner_channel_template_ids].is_a?(Array)
       raise InvalidParameterError.new("Bad parameter: responsible_group_id must be an Integer") if !params[:responsible_group_id].nil? and !params[:responsible_group_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: responsible_user_id must be an Integer") if !params[:responsible_user_id].nil? and !params[:responsible_user_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: show_partner_channel_home_page must be a single value, not #{params[:show_partner_channel_home_page].class}") if [ Array, Hash ].any? { |klass| params[:show_partner_channel_home_page].is_a?(klass) }
@@ -452,7 +467,8 @@ module Files
     # @option params [Boolean] allow_user_creation Allow Partner Admins to create users.
     # @option params [Boolean] cc_emails_to_responsible_party When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
     # @option params [String] notes Notes about this Partner.
-    # @option params [Integer] partner_channel_template_id ID of the Partner Channel Template assigned to this Partner.
+    # @option params [Integer] partner_channel_template_id First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+    # @option params [Array<Integer>] partner_channel_template_ids IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
     # @option params [Integer] responsible_group_id ID of the Group responsible for this Partner.
     # @option params [Integer] responsible_user_id ID of the User responsible for this Partner.
     # @option params [Boolean] show_partner_channel_home_page Show Partner users a simplified home page built from this Partner's Channels.
@@ -475,6 +491,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: cc_emails_to_responsible_party must be a single value, not #{params[:cc_emails_to_responsible_party].class}") if [ Array, Hash ].any? { |klass| params[:cc_emails_to_responsible_party].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: notes must be an String") if !params[:notes].nil? and !params[:notes].is_a?(String)
       raise InvalidParameterError.new("Bad parameter: partner_channel_template_id must be an Integer") if !params[:partner_channel_template_id].nil? and !params[:partner_channel_template_id].is_a?(Integer)
+      raise InvalidParameterError.new("Bad parameter: partner_channel_template_ids must be an Array") if !params[:partner_channel_template_ids].nil? and !params[:partner_channel_template_ids].is_a?(Array)
       raise InvalidParameterError.new("Bad parameter: responsible_group_id must be an Integer") if !params[:responsible_group_id].nil? and !params[:responsible_group_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: responsible_user_id must be an Integer") if !params[:responsible_user_id].nil? and !params[:responsible_user_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: show_partner_channel_home_page must be a single value, not #{params[:show_partner_channel_home_page].class}") if [ Array, Hash ].any? { |klass| params[:show_partner_channel_home_page].is_a?(klass) }
@@ -501,7 +518,8 @@ module Files
     # @option params [Boolean] allow_user_creation Allow Partner Admins to create users.
     # @option params [Boolean] cc_emails_to_responsible_party When `true`, the responsible User or Group receives eligible email copies for Partner Users without their own Responsible Party. Welcome emails trigger a separate onboarding notice. Password recovery links, email verification codes, and signed export links go only to the primary email address.
     # @option params [String] notes Notes about this Partner.
-    # @option params [Integer] partner_channel_template_id ID of the Partner Channel Template assigned to this Partner.
+    # @option params [Integer] partner_channel_template_id First assigned Partner Channel Template ID, for compatibility. Use partner_channel_template_ids for all assignments. Writing this field replaces all assignments with this one Template; null removes all assignments. The list takes precedence when both fields are provided.
+    # @option params [Array<Integer>] partner_channel_template_ids IDs of Partner Channel Templates assigned to this Partner, in the same Site and Workspace. Providing this replaces all assignments; an empty array removes all assignments. Each Template maintains its own Channel. Unassigned Channels remain in place as manually managed Channels.
     # @option params [Integer] responsible_group_id ID of the Group responsible for this Partner.
     # @option params [Integer] responsible_user_id ID of the User responsible for this Partner.
     # @option params [Boolean] show_partner_channel_home_page Show Partner users a simplified home page built from this Partner's Channels.
@@ -527,6 +545,7 @@ module Files
       raise InvalidParameterError.new("Bad parameter: cc_emails_to_responsible_party must be a single value, not #{params[:cc_emails_to_responsible_party].class}") if [ Array, Hash ].any? { |klass| params[:cc_emails_to_responsible_party].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: notes must be an String") if !params[:notes].nil? and !params[:notes].is_a?(String)
       raise InvalidParameterError.new("Bad parameter: partner_channel_template_id must be an Integer") if !params[:partner_channel_template_id].nil? and !params[:partner_channel_template_id].is_a?(Integer)
+      raise InvalidParameterError.new("Bad parameter: partner_channel_template_ids must be an Array") if !params[:partner_channel_template_ids].nil? and !params[:partner_channel_template_ids].is_a?(Array)
       raise InvalidParameterError.new("Bad parameter: responsible_group_id must be an Integer") if !params[:responsible_group_id].nil? and !params[:responsible_group_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: responsible_user_id must be an Integer") if !params[:responsible_user_id].nil? and !params[:responsible_user_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: show_partner_channel_home_page must be a single value, not #{params[:show_partner_channel_home_page].class}") if [ Array, Hash ].any? { |klass| params[:show_partner_channel_home_page].is_a?(klass) }
