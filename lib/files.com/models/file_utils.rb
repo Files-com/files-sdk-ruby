@@ -68,7 +68,7 @@ module Files
         end
       end.flatten
 
-      mkdir(to_create, options)
+      mkdir(to_create, {}, options)
     end
 
     def self.mv(list, dir, options = {})
