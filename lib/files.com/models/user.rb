@@ -1545,6 +1545,7 @@ module Files
     #
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [Integer] new_owner_id Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user.
+    # @option params [Boolean] revoke_bundles If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`.
     # @return [Array(Files::Response, Hash)] the response and persisted request options.
     # @raise [Files::MissingParameterError] if a required parameter or the current object primary key is missing.
     # @raise [Files::InvalidParameterError] if a parameter has an invalid Ruby type.
@@ -1555,6 +1556,7 @@ module Files
       raise MissingParameterError.new("Current object doesn't have a id") unless @attributes[:id]
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: new_owner_id must be an Integer") if !params[:new_owner_id].nil? and !params[:new_owner_id].is_a?(Integer)
+      raise InvalidParameterError.new("Bad parameter: revoke_bundles must be a single value, not #{params[:revoke_bundles].class}") if [ Array, Hash ].any? { |klass| params[:revoke_bundles].is_a?(klass) }
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
       response, options = Api.send_request("/users/#{params[:id]}", :delete, params, @options)
@@ -2034,6 +2036,7 @@ module Files
     # @param id [Integer] User ID.
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [Integer] new_owner_id Provide a User ID here to transfer ownership of certain resources such as Automations and Share Links (Bundles) to that new user.
+    # @option params [Boolean] revoke_bundles If true, revokes all Share Links owned by the deleted user in every Workspace and Child Site, in the background. Cannot be used with `new_owner_id`.
     # @param options [Hash] Request configuration; see {Files::Api.send_request}.
     # @return [nil]
     # @raise [Files::MissingParameterError] if a required parameter is missing.
@@ -2044,6 +2047,7 @@ module Files
       params[:id] = id
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: new_owner_id must be an Integer") if !params[:new_owner_id].nil? and !params[:new_owner_id].is_a?(Integer)
+      raise InvalidParameterError.new("Bad parameter: revoke_bundles must be a single value, not #{params[:revoke_bundles].class}") if [ Array, Hash ].any? { |klass| params[:revoke_bundles].is_a?(klass) }
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
       Api.send_request("/users/#{params[:id]}", :delete, params, options)
