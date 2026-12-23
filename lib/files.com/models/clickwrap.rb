@@ -43,7 +43,7 @@ module Files
       @attributes[:name] = value
     end
 
-    # Body text of Clickwrap (supports Markdown formatting).
+    # Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
     # @return [String, nil] the field value, or nil when absent.
     def body
       @attributes[:body]
@@ -95,11 +95,24 @@ module Files
       @attributes[:use_with_inboxes] = value
     end
 
+    # Is this Clickwrap in use by users, Share Links, or Inboxes, or retained for recorded user acceptances?
+    # @return [Boolean, nil] the field value, or nil when absent.
+    def in_use
+      @attributes[:in_use]
+    end
+
+    # Changes the local field value. Call {#save} to persist changes.
+    # @param value [Boolean, nil] the new field value.
+    # @return [Boolean, nil] the assigned value.
+    def in_use=(value)
+      @attributes[:in_use] = value
+    end
+
     # Update Clickwrap
     #
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [String] name Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
-    # @option params [String] body Body text of Clickwrap (supports Markdown formatting).
+    # @option params [String] body Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
     # @option params [String] use_with_bundles Use this Clickwrap for Bundles?
     # @option params [String] use_with_inboxes Use this Clickwrap for Inboxes?
     # @option params [String] use_with_users Use this Clickwrap for Users?  Values: `none`, `require` (new user signup via email invitation only), `require_all_users_once` (show to all users at their next web login; once accepted, not shown again), `require_all_users_always` (show to all users on every web login).
@@ -226,7 +239,7 @@ module Files
     #
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [String] name Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
-    # @option params [String] body Body text of Clickwrap (supports Markdown formatting).
+    # @option params [String] body Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
     # @option params [String] use_with_bundles Use this Clickwrap for Bundles?
     # @option params [String] use_with_inboxes Use this Clickwrap for Inboxes?
     # @option params [String] use_with_users Use this Clickwrap for Users?  Values: `none`, `require` (new user signup via email invitation only), `require_all_users_once` (show to all users at their next web login; once accepted, not shown again), `require_all_users_always` (show to all users on every web login).
@@ -251,7 +264,7 @@ module Files
     # @param id [Integer] Clickwrap ID.
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [String] name Name of the Clickwrap agreement (used when selecting from multiple Clickwrap agreements.)
-    # @option params [String] body Body text of Clickwrap (supports Markdown formatting).
+    # @option params [String] body Body text of Clickwrap (supports Markdown formatting). Cannot be changed while the Clickwrap is in use. Create a new Clickwrap for revised terms.
     # @option params [String] use_with_bundles Use this Clickwrap for Bundles?
     # @option params [String] use_with_inboxes Use this Clickwrap for Inboxes?
     # @option params [String] use_with_users Use this Clickwrap for Users?  Values: `none`, `require` (new user signup via email invitation only), `require_all_users_once` (show to all users at their next web login; once accepted, not shown again), `require_all_users_always` (show to all users on every web login).
