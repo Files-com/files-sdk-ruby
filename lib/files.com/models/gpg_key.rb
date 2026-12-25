@@ -186,19 +186,6 @@ module Files
       @attributes[:generated_private_key] = value
     end
 
-    # GPG private key password. Only required for password protected keys.
-    # @return [String, nil] the field value, or nil when absent.
-    def private_key_password_md5
-      @attributes[:private_key_password_md5]
-    end
-
-    # Changes the local field value. Call {#save} to persist changes.
-    # @param value [String, nil] the new field value.
-    # @return [String, nil] the assigned value.
-    def private_key_password_md5=(value)
-      @attributes[:private_key_password_md5] = value
-    end
-
     # The GPG public key
     # @return [String, nil] the field value, or nil when absent.
     def public_key

@@ -199,19 +199,6 @@ module Files
       @attributes[:public_certificate_not_after] = value
     end
 
-    # MD5 hash of private key password used for message security.
-    # @return [String, nil] the field value, or nil when absent.
-    def private_key_password_md5
-      @attributes[:private_key_password_md5]
-    end
-
-    # Changes the local field value. Call {#save} to persist changes.
-    # @param value [String, nil] the new field value.
-    # @return [String, nil] the assigned value.
-    def private_key_password_md5=(value)
-      @attributes[:private_key_password_md5] = value
-    end
-
     # PEM-encoded private key matching public_certificate.
     # @return [String, nil] the field value, or nil when absent.
     def private_key
