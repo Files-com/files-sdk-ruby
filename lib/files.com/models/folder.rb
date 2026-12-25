@@ -273,7 +273,7 @@ module Files
       @attributes[:path] = value
     end
 
-    # User ID of the User who created the file/folder
+    # User ID of the User who created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
     # @return [Integer, nil] the field value, or nil when absent.
     def created_by_id
       @attributes[:created_by_id]
@@ -286,7 +286,7 @@ module Files
       @attributes[:created_by_id] = value
     end
 
-    # ID of the API key that created the file/folder
+    # ID of the API key that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
     # @return [Integer, nil] the field value, or nil when absent.
     def created_by_api_key_id
       @attributes[:created_by_api_key_id]
@@ -299,7 +299,7 @@ module Files
       @attributes[:created_by_api_key_id] = value
     end
 
-    # ID of the AS2 Incoming Message that created the file/folder
+    # ID of the AS2 Incoming Message that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
     # @return [Integer, nil] the field value, or nil when absent.
     def created_by_as2_incoming_message_id
       @attributes[:created_by_as2_incoming_message_id]
@@ -312,7 +312,7 @@ module Files
       @attributes[:created_by_as2_incoming_message_id] = value
     end
 
-    # ID of the Automation that created the file/folder
+    # ID of the Automation that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
     # @return [Integer, nil] the field value, or nil when absent.
     def created_by_automation_id
       @attributes[:created_by_automation_id]
@@ -325,7 +325,7 @@ module Files
       @attributes[:created_by_automation_id] = value
     end
 
-    # ID of the Bundle Registration that created the file/folder
+    # ID of the Bundle Registration that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
     # @return [Integer, nil] the field value, or nil when absent.
     def created_by_bundle_registration_id
       @attributes[:created_by_bundle_registration_id]
@@ -338,7 +338,7 @@ module Files
       @attributes[:created_by_bundle_registration_id] = value
     end
 
-    # ID of the Inbox that created the file/folder
+    # ID of the Inbox that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
     # @return [Integer, nil] the field value, or nil when absent.
     def created_by_inbox_id
       @attributes[:created_by_inbox_id]
@@ -351,7 +351,7 @@ module Files
       @attributes[:created_by_inbox_id] = value
     end
 
-    # ID of the Remote Server that created the file/folder
+    # ID of the Remote Server that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
     # @return [Integer, nil] the field value, or nil when absent.
     def created_by_remote_server_id
       @attributes[:created_by_remote_server_id]
@@ -364,7 +364,7 @@ module Files
       @attributes[:created_by_remote_server_id] = value
     end
 
-    # ID of the Sync that created the file/folder
+    # ID of the Sync that created the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
     # @return [Integer, nil] the field value, or nil when absent.
     def created_by_sync_id
       @attributes[:created_by_sync_id]
@@ -435,7 +435,7 @@ module Files
       @attributes[:created_at]
     end
 
-    # User ID of the User who last modified the file/folder
+    # User ID of the User who last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
     # @return [Integer, nil] the field value, or nil when absent.
     def last_modified_by_id
       @attributes[:last_modified_by_id]
@@ -448,7 +448,7 @@ module Files
       @attributes[:last_modified_by_id] = value
     end
 
-    # ID of the API key that last modified the file/folder
+    # ID of the API key that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
     # @return [Integer, nil] the field value, or nil when absent.
     def last_modified_by_api_key_id
       @attributes[:last_modified_by_api_key_id]
@@ -461,7 +461,7 @@ module Files
       @attributes[:last_modified_by_api_key_id] = value
     end
 
-    # ID of the Automation that last modified the file/folder
+    # ID of the Automation that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
     # @return [Integer, nil] the field value, or nil when absent.
     def last_modified_by_automation_id
       @attributes[:last_modified_by_automation_id]
@@ -474,7 +474,7 @@ module Files
       @attributes[:last_modified_by_automation_id] = value
     end
 
-    # ID of the Bundle Registration that last modified the file/folder
+    # ID of the Bundle Registration that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
     # @return [Integer, nil] the field value, or nil when absent.
     def last_modified_by_bundle_registration_id
       @attributes[:last_modified_by_bundle_registration_id]
@@ -487,7 +487,7 @@ module Files
       @attributes[:last_modified_by_bundle_registration_id] = value
     end
 
-    # ID of the Remote Server that last modified the file/folder
+    # ID of the Remote Server that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
     # @return [Integer, nil] the field value, or nil when absent.
     def last_modified_by_remote_server_id
       @attributes[:last_modified_by_remote_server_id]
@@ -500,7 +500,7 @@ module Files
       @attributes[:last_modified_by_remote_server_id] = value
     end
 
-    # ID of the Sync that last modified the file/folder
+    # ID of the Sync that last modified the file/folder. Returned only to site-wide API keys, Site Admins, Read-Only Site Admins, Workspace Admins, Partner Admins, Group Admins, and Folder Admins outside Custom Workspaces. Not returned for files on another Site opened through Connected Sites or a Files.com Remote Server.
     # @return [Integer, nil] the field value, or nil when absent.
     def last_modified_by_sync_id
       @attributes[:last_modified_by_sync_id]
