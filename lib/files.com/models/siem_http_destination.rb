@@ -56,7 +56,7 @@ module Files
       @attributes[:destination_type] = value
     end
 
-    # Destination Url
+    # Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
     # @return [String, nil] the field value, or nil when absent.
     def destination_url
       @attributes[:destination_url]
@@ -858,7 +858,7 @@ module Files
     # @option params [Boolean] exavault_api_request_send_enabled Whether or not sending is enabled for exavault_api_request logs.
     # @option params [Boolean] settings_change_send_enabled Whether or not sending is enabled for settings_change logs.
     # @option params [String] destination_type Destination Type
-    # @option params [String] destination_url Destination Url
+    # @option params [String] destination_url Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
     # @return [Array(Files::Response, Hash)] the response and persisted request options.
     # @raise [Files::MissingParameterError] if a required parameter or the current object primary key is missing.
     # @raise [Files::InvalidParameterError] if a parameter has an invalid Ruby type.
@@ -1039,7 +1039,7 @@ module Files
     # @option params [Boolean] exavault_api_request_send_enabled Whether or not sending is enabled for exavault_api_request logs.
     # @option params [Boolean] settings_change_send_enabled Whether or not sending is enabled for settings_change logs.
     # @option params [String] destination_type Required. Destination Type
-    # @option params [String] destination_url Destination Url
+    # @option params [String] destination_url Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
     # @param options [Hash] Request configuration; see {Files::Api.send_request}.
     # @return [Files::SiemHttpDestination] the returned record.
     # @raise [Files::MissingParameterError] if a required parameter is missing.
@@ -1090,7 +1090,7 @@ module Files
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [Integer] siem_http_destination_id SIEM HTTP Destination ID
     # @option params [String] destination_type Destination Type
-    # @option params [String] destination_url Destination Url
+    # @option params [String] destination_url Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
     # @option params [String] name Name for this Destination
     # @option params [Hash] additional_headers Additional HTTP Headers included in calls to the destination URL
     # @option params [Boolean] sending_active Whether this SIEM HTTP Destination is currently being sent to or not
@@ -1203,7 +1203,7 @@ module Files
     # @option params [Boolean] exavault_api_request_send_enabled Whether or not sending is enabled for exavault_api_request logs.
     # @option params [Boolean] settings_change_send_enabled Whether or not sending is enabled for settings_change logs.
     # @option params [String] destination_type Destination Type
-    # @option params [String] destination_url Destination Url
+    # @option params [String] destination_url Destination Url. Changing this clears any saved tokens, keys, and passwords that are not provided with the change.
     # @param options [Hash] Request configuration; see {Files::Api.send_request}.
     # @return [Files::SiemHttpDestination] the returned record.
     # @raise [Files::MissingParameterError] if a required parameter is missing.

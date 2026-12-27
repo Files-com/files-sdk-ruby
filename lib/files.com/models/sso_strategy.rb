@@ -281,25 +281,25 @@ module Files
       @attributes[:public_sso_domain]
     end
 
-    # LDAP host
+    # LDAP host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
     # @return [String, nil] the field value, or nil when absent.
     def ldap_host
       @attributes[:ldap_host]
     end
 
-    # LDAP backup host
+    # LDAP backup host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
     # @return [String, nil] the field value, or nil when absent.
     def ldap_host_2
       @attributes[:ldap_host_2]
     end
 
-    # LDAP backup host
+    # LDAP backup host. Changing this to a new host clears the saved LDAP password unless ldap_password is provided with the change.
     # @return [String, nil] the field value, or nil when absent.
     def ldap_host_3
       @attributes[:ldap_host_3]
     end
 
-    # LDAP port
+    # LDAP port. Changing this clears the saved LDAP password unless ldap_password is provided with the change.
     # @return [Integer, nil] the field value, or nil when absent.
     def ldap_port
       @attributes[:ldap_port]
