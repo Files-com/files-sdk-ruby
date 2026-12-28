@@ -114,7 +114,6 @@ module Files
     # @option params [String] name AI Assistant Personality name.
     # @option params [String] system_prompt System prompt injected into the in-app AI Assistant.
     # @option params [Boolean] use_by_default Whether this personality is the default personality for the Workspace.
-    # @option params [Integer] workspace_id Workspace ID. `0` means the default workspace.
     # @return [Array(Files::Response, Hash)] the response and persisted request options.
     # @raise [Files::MissingParameterError] if a required parameter or the current object primary key is missing.
     # @raise [Files::InvalidParameterError] if a parameter has an invalid Ruby type.
@@ -128,7 +127,6 @@ module Files
       raise InvalidParameterError.new("Bad parameter: name must be an String") if !params[:name].nil? and !params[:name].is_a?(String)
       raise InvalidParameterError.new("Bad parameter: system_prompt must be an String") if !params[:system_prompt].nil? and !params[:system_prompt].is_a?(String)
       raise InvalidParameterError.new("Bad parameter: use_by_default must be a single value, not #{params[:use_by_default].class}") if [ Array, Hash ].any? { |klass| params[:use_by_default].is_a?(klass) }
-      raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
       response, options = Api.send_request("/ai_assistant_personalities/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("AiAssistantPersonality") }
@@ -270,7 +268,6 @@ module Files
     # @option params [String] name AI Assistant Personality name.
     # @option params [String] system_prompt System prompt injected into the in-app AI Assistant.
     # @option params [Boolean] use_by_default Whether this personality is the default personality for the Workspace.
-    # @option params [Integer] workspace_id Workspace ID. `0` means the default workspace.
     # @param options [Hash] Request configuration; see {Files::Api.send_request}.
     # @return [Files::AiAssistantPersonality] the returned record.
     # @raise [Files::MissingParameterError] if a required parameter is missing.
@@ -284,7 +281,6 @@ module Files
       raise InvalidParameterError.new("Bad parameter: name must be an String") if !params[:name].nil? and !params[:name].is_a?(String)
       raise InvalidParameterError.new("Bad parameter: system_prompt must be an String") if !params[:system_prompt].nil? and !params[:system_prompt].is_a?(String)
       raise InvalidParameterError.new("Bad parameter: use_by_default must be a single value, not #{params[:use_by_default].class}") if [ Array, Hash ].any? { |klass| params[:use_by_default].is_a?(klass) }
-      raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
       response, options = Api.send_request("/ai_assistant_personalities/#{params[:id]}", :patch, params, options) { |reply| reply.require_object("AiAssistantPersonality") }

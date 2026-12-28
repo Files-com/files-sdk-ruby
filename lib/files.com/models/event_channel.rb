@@ -111,7 +111,6 @@ module Files
     #
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [String] name Event Channel name.
-    # @option params [Integer] workspace_id Workspace ID. 0 means the default workspace.
     # @option params [String] description Event Channel description.
     # @option params [Boolean] enabled Whether this Event Channel can dispatch events.
     # @option params [Boolean] default_channel Whether this Event Channel is the default destination for newly published events.
@@ -125,7 +124,6 @@ module Files
       raise MissingParameterError.new("Current object doesn't have a id") unless @attributes[:id]
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: name must be an String") if !params[:name].nil? and !params[:name].is_a?(String)
-      raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: description must be an String") if !params[:description].nil? and !params[:description].is_a?(String)
       raise InvalidParameterError.new("Bad parameter: enabled must be a single value, not #{params[:enabled].class}") if [ Array, Hash ].any? { |klass| params[:enabled].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: default_channel must be a single value, not #{params[:default_channel].class}") if [ Array, Hash ].any? { |klass| params[:default_channel].is_a?(klass) }
@@ -240,10 +238,10 @@ module Files
     #
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [String] name Required. Event Channel name.
-    # @option params [Integer] workspace_id Workspace ID. 0 means the default workspace.
     # @option params [String] description Event Channel description.
     # @option params [Boolean] enabled Whether this Event Channel can dispatch events.
     # @option params [Boolean] default_channel Whether this Event Channel is the default destination for newly published events.
+    # @option params [Integer] workspace_id Workspace ID. 0 means the default workspace.
     # @param options [Hash] Request configuration; see {Files::Api.send_request}.
     # @return [Files::EventChannel] the returned record.
     # @raise [Files::MissingParameterError] if a required parameter is missing.
@@ -251,10 +249,10 @@ module Files
     # @raise [Files::Error] if the API request fails.
     def self.create(params = {}, options = {})
       raise InvalidParameterError.new("Bad parameter: name must be an String") if !params[:name].nil? and !params[:name].is_a?(String)
-      raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: description must be an String") if !params[:description].nil? and !params[:description].is_a?(String)
       raise InvalidParameterError.new("Bad parameter: enabled must be a single value, not #{params[:enabled].class}") if [ Array, Hash ].any? { |klass| params[:enabled].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: default_channel must be a single value, not #{params[:default_channel].class}") if [ Array, Hash ].any? { |klass| params[:default_channel].is_a?(klass) }
+      raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: name") if params[:name].nil?
 
       response, options = Api.send_request("/event_channels", :post, params, options) { |reply| reply.require_object("EventChannel") }
@@ -266,7 +264,6 @@ module Files
     # @param id [Integer] Event Channel ID.
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [String] name Event Channel name.
-    # @option params [Integer] workspace_id Workspace ID. 0 means the default workspace.
     # @option params [String] description Event Channel description.
     # @option params [Boolean] enabled Whether this Event Channel can dispatch events.
     # @option params [Boolean] default_channel Whether this Event Channel is the default destination for newly published events.
@@ -280,7 +277,6 @@ module Files
       params[:id] = id
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: name must be an String") if !params[:name].nil? and !params[:name].is_a?(String)
-      raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: description must be an String") if !params[:description].nil? and !params[:description].is_a?(String)
       raise InvalidParameterError.new("Bad parameter: enabled must be a single value, not #{params[:enabled].class}") if [ Array, Hash ].any? { |klass| params[:enabled].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: default_channel must be a single value, not #{params[:default_channel].class}") if [ Array, Hash ].any? { |klass| params[:default_channel].is_a?(klass) }

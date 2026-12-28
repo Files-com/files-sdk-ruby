@@ -165,7 +165,6 @@ module Files
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [String] title Title to be displayed
     # @option params [Boolean] require_complete_metadata_capture Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture
-    # @option params [Integer] workspace_id Workspace ID
     # @option params [Boolean] skip_email Skip validating form email
     # @option params [Boolean] skip_name Skip validating form name
     # @option params [Boolean] skip_company Skip validating company
@@ -181,7 +180,6 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: title must be an String") if !params[:title].nil? and !params[:title].is_a?(String)
       raise InvalidParameterError.new("Bad parameter: require_complete_metadata_capture must be a single value, not #{params[:require_complete_metadata_capture].class}") if [ Array, Hash ].any? { |klass| params[:require_complete_metadata_capture].is_a?(klass) }
-      raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: skip_email must be a single value, not #{params[:skip_email].class}") if [ Array, Hash ].any? { |klass| params[:skip_email].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: skip_name must be a single value, not #{params[:skip_name].class}") if [ Array, Hash ].any? { |klass| params[:skip_name].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: skip_company must be a single value, not #{params[:skip_company].class}") if [ Array, Hash ].any? { |klass| params[:skip_company].is_a?(klass) }
@@ -297,11 +295,11 @@ module Files
     # @option params [Integer] user_id User ID.  Provide a value of `0` to operate the current session's user.
     # @option params [String] title Title to be displayed
     # @option params [Boolean] require_complete_metadata_capture Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture
-    # @option params [Integer] workspace_id Workspace ID
     # @option params [Boolean] skip_email Skip validating form email
     # @option params [Boolean] skip_name Skip validating form name
     # @option params [Boolean] skip_company Skip validating company
     # @option params [Array<Hash>] form_fields
+    # @option params [Integer] workspace_id Workspace ID
     # @param options [Hash] Request configuration; see {Files::Api.send_request}.
     # @return [Files::FormFieldSet] the returned record.
     # @raise [Files::MissingParameterError] if a required parameter is missing.
@@ -311,11 +309,11 @@ module Files
       raise InvalidParameterError.new("Bad parameter: user_id must be an Integer") if !params[:user_id].nil? and !params[:user_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: title must be an String") if !params[:title].nil? and !params[:title].is_a?(String)
       raise InvalidParameterError.new("Bad parameter: require_complete_metadata_capture must be a single value, not #{params[:require_complete_metadata_capture].class}") if [ Array, Hash ].any? { |klass| params[:require_complete_metadata_capture].is_a?(klass) }
-      raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: skip_email must be a single value, not #{params[:skip_email].class}") if [ Array, Hash ].any? { |klass| params[:skip_email].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: skip_name must be a single value, not #{params[:skip_name].class}") if [ Array, Hash ].any? { |klass| params[:skip_name].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: skip_company must be a single value, not #{params[:skip_company].class}") if [ Array, Hash ].any? { |klass| params[:skip_company].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: form_fields must be an Array") if !params[:form_fields].nil? and !params[:form_fields].is_a?(Array)
+      raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
 
       response, options = Api.send_request("/form_field_sets", :post, params, options) { |reply| reply.require_object("FormFieldSet") }
       FormFieldSet.new(response.data, options)
@@ -327,7 +325,6 @@ module Files
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [String] title Title to be displayed
     # @option params [Boolean] require_complete_metadata_capture Reject answers over 1024 characters or more than 32 answered custom fields to ensure complete file metadata capture
-    # @option params [Integer] workspace_id Workspace ID
     # @option params [Boolean] skip_email Skip validating form email
     # @option params [Boolean] skip_name Skip validating form name
     # @option params [Boolean] skip_company Skip validating company
@@ -343,7 +340,6 @@ module Files
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: title must be an String") if !params[:title].nil? and !params[:title].is_a?(String)
       raise InvalidParameterError.new("Bad parameter: require_complete_metadata_capture must be a single value, not #{params[:require_complete_metadata_capture].class}") if [ Array, Hash ].any? { |klass| params[:require_complete_metadata_capture].is_a?(klass) }
-      raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: skip_email must be a single value, not #{params[:skip_email].class}") if [ Array, Hash ].any? { |klass| params[:skip_email].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: skip_name must be a single value, not #{params[:skip_name].class}") if [ Array, Hash ].any? { |klass| params[:skip_name].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: skip_company must be a single value, not #{params[:skip_company].class}") if [ Array, Hash ].any? { |klass| params[:skip_company].is_a?(klass) }

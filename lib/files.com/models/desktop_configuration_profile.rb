@@ -99,7 +99,6 @@ module Files
     #
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [String] name Profile name
-    # @option params [Integer] workspace_id Workspace ID
     # @option params [Hash] mount_mappings Mount point mappings for the desktop app. Keys must be a single uppercase Windows drive letter other than A, B, or C, and values are Files.com paths to mount there.
     # @option params [Boolean] use_for_all_users Whether this profile applies to all users in the Workspace by default
     # @option params [Boolean] disable_drive_mounting Whether the desktop app should hide drive mounting, prevent new drive mounts, and unmount active drive mounts for users with this profile
@@ -113,7 +112,6 @@ module Files
       raise MissingParameterError.new("Current object doesn't have a id") unless @attributes[:id]
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: name must be an String") if !params[:name].nil? and !params[:name].is_a?(String)
-      raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: mount_mappings must be an Hash") if !params[:mount_mappings].nil? and !params[:mount_mappings].is_a?(Hash)
       raise InvalidParameterError.new("Bad parameter: use_for_all_users must be a single value, not #{params[:use_for_all_users].class}") if [ Array, Hash ].any? { |klass| params[:use_for_all_users].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: disable_drive_mounting must be a single value, not #{params[:disable_drive_mounting].class}") if [ Array, Hash ].any? { |klass| params[:disable_drive_mounting].is_a?(klass) }
@@ -255,7 +253,6 @@ module Files
     # @param id [Integer] Desktop Configuration Profile ID.
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [String] name Profile name
-    # @option params [Integer] workspace_id Workspace ID
     # @option params [Hash] mount_mappings Mount point mappings for the desktop app. Keys must be a single uppercase Windows drive letter other than A, B, or C, and values are Files.com paths to mount there.
     # @option params [Boolean] use_for_all_users Whether this profile applies to all users in the Workspace by default
     # @option params [Boolean] disable_drive_mounting Whether the desktop app should hide drive mounting, prevent new drive mounts, and unmount active drive mounts for users with this profile
@@ -269,7 +266,6 @@ module Files
       params[:id] = id
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: name must be an String") if !params[:name].nil? and !params[:name].is_a?(String)
-      raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: mount_mappings must be an Hash") if !params[:mount_mappings].nil? and !params[:mount_mappings].is_a?(Hash)
       raise InvalidParameterError.new("Bad parameter: use_for_all_users must be a single value, not #{params[:use_for_all_users].class}") if [ Array, Hash ].any? { |klass| params[:use_for_all_users].is_a?(klass) }
       raise InvalidParameterError.new("Bad parameter: disable_drive_mounting must be a single value, not #{params[:disable_drive_mounting].class}") if [ Array, Hash ].any? { |klass| params[:disable_drive_mounting].is_a?(klass) }

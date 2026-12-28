@@ -86,7 +86,6 @@ module Files
     #
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [String] name Profile name
-    # @option params [Integer] workspace_id Workspace ID
     # @option params [Array<Hash>] expected_remote_servers Remote Server integrations the user is expected to add and connect. Each entry requires `server_type` and may include a display `name`.
     # @option params [Boolean] use_for_all_users Whether this profile applies to all users in the Workspace by default
     # @return [Array(Files::Response, Hash)] the response and persisted request options.
@@ -99,7 +98,6 @@ module Files
       raise MissingParameterError.new("Current object doesn't have a id") unless @attributes[:id]
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: name must be an String") if !params[:name].nil? and !params[:name].is_a?(String)
-      raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: expected_remote_servers must be an Array") if !params[:expected_remote_servers].nil? and !params[:expected_remote_servers].is_a?(Array)
       raise InvalidParameterError.new("Bad parameter: use_for_all_users must be a single value, not #{params[:use_for_all_users].class}") if [ Array, Hash ].any? { |klass| params[:use_for_all_users].is_a?(klass) }
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
@@ -238,7 +236,6 @@ module Files
     # @param id [Integer] Integration Centric Profile ID.
     # @param params [Hash] API parameters, keyed by Symbol.
     # @option params [String] name Profile name
-    # @option params [Integer] workspace_id Workspace ID
     # @option params [Array<Hash>] expected_remote_servers Remote Server integrations the user is expected to add and connect. Each entry requires `server_type` and may include a display `name`.
     # @option params [Boolean] use_for_all_users Whether this profile applies to all users in the Workspace by default
     # @param options [Hash] Request configuration; see {Files::Api.send_request}.
@@ -251,7 +248,6 @@ module Files
       params[:id] = id
       raise InvalidParameterError.new("Bad parameter: id must be an Integer") if !params[:id].nil? and !params[:id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: name must be an String") if !params[:name].nil? and !params[:name].is_a?(String)
-      raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: expected_remote_servers must be an Array") if !params[:expected_remote_servers].nil? and !params[:expected_remote_servers].is_a?(Array)
       raise InvalidParameterError.new("Bad parameter: use_for_all_users must be a single value, not #{params[:use_for_all_users].class}") if [ Array, Hash ].any? { |klass| params[:use_for_all_users].is_a?(klass) }
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
