@@ -46,6 +46,8 @@ module Files
     # @option params [Hash] filter_gteq If set, return records where the specified field is greater than or equal the supplied value. Valid fields are `created_at`.
     # @option params [Hash] filter_lt If set, return records where the specified field is less than the supplied value. Valid fields are `created_at`.
     # @option params [Hash] filter_lteq If set, return records where the specified field is less than or equal the supplied value. Valid fields are `created_at`.
+    # @option params [Integer] inbox_id ID of the associated Inbox. Either this or `inbox_registration_id` is required if the user is not a Site Admin.
+    # @option params [Integer] inbox_registration_id ID of the associated Inbox Registration. Either this or `inbox_id` is required if the user is not a Site Admin.
     # @param options [Hash] Request configuration; see {Files::Api.send_request}.
     # @return [Files::List] a lazy first page; use #auto_paging_each to visit every page.
     # @raise [Files::MissingParameterError] if a required parameter is missing.
@@ -60,6 +62,8 @@ module Files
       raise InvalidParameterError.new("Bad parameter: filter_gteq must be an Hash") if !params[:filter_gteq].nil? and !params[:filter_gteq].is_a?(Hash)
       raise InvalidParameterError.new("Bad parameter: filter_lt must be an Hash") if !params[:filter_lt].nil? and !params[:filter_lt].is_a?(Hash)
       raise InvalidParameterError.new("Bad parameter: filter_lteq must be an Hash") if !params[:filter_lteq].nil? and !params[:filter_lteq].is_a?(Hash)
+      raise InvalidParameterError.new("Bad parameter: inbox_id must be an Integer") if !params[:inbox_id].nil? and !params[:inbox_id].is_a?(Integer)
+      raise InvalidParameterError.new("Bad parameter: inbox_registration_id must be an Integer") if !params[:inbox_registration_id].nil? and !params[:inbox_registration_id].is_a?(Integer)
 
       list_options = options.dup
       List.new(InboxUpload, params) do |page_params, &check_page|
