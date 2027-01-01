@@ -450,7 +450,6 @@ module Files
     # @option params [Integer] inactivity_interval How many quiet seconds are required before final closure.
     # @option params [Integer] max_open_interval Hard-stop duration in seconds for unscheduled expectations.
     # @option params [Hash] criteria Versioned success criteria definition for the expectation, including optional Files Transform Script content validation in criteria v2.
-    # @option params [Integer] workspace_id Workspace ID. `0` means the default workspace.
     # @return [Array(Files::Response, Hash)] the response and persisted request options.
     # @raise [Files::MissingParameterError] if a required parameter or the current object primary key is missing.
     # @raise [Files::InvalidParameterError] if a parameter has an invalid Ruby type.
@@ -482,7 +481,6 @@ module Files
       raise InvalidParameterError.new("Bad parameter: inactivity_interval must be an Integer") if !params[:inactivity_interval].nil? and !params[:inactivity_interval].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: max_open_interval must be an Integer") if !params[:max_open_interval].nil? and !params[:max_open_interval].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: criteria must be an Hash") if !params[:criteria].nil? and !params[:criteria].is_a?(Hash)
-      raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
       response, options = Api.send_request("/expectations/#{params[:id]}", :patch, params, @options) { |reply| reply.require_object("Expectation") }
@@ -695,7 +693,6 @@ module Files
     # @option params [Integer] inactivity_interval How many quiet seconds are required before final closure.
     # @option params [Integer] max_open_interval Hard-stop duration in seconds for unscheduled expectations.
     # @option params [Hash] criteria Versioned success criteria definition for the expectation, including optional Files Transform Script content validation in criteria v2.
-    # @option params [Integer] workspace_id Workspace ID. `0` means the default workspace.
     # @param options [Hash] Request configuration; see {Files::Api.send_request}.
     # @return [Files::Expectation] the returned record.
     # @raise [Files::MissingParameterError] if a required parameter is missing.
@@ -727,7 +724,6 @@ module Files
       raise InvalidParameterError.new("Bad parameter: inactivity_interval must be an Integer") if !params[:inactivity_interval].nil? and !params[:inactivity_interval].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: max_open_interval must be an Integer") if !params[:max_open_interval].nil? and !params[:max_open_interval].is_a?(Integer)
       raise InvalidParameterError.new("Bad parameter: criteria must be an Hash") if !params[:criteria].nil? and !params[:criteria].is_a?(Hash)
-      raise InvalidParameterError.new("Bad parameter: workspace_id must be an Integer") if !params[:workspace_id].nil? and !params[:workspace_id].is_a?(Integer)
       raise MissingParameterError.new("Parameter missing: id") if params[:id].nil?
 
       response, options = Api.send_request("/expectations/#{params[:id]}", :patch, params, options) { |reply| reply.require_object("Expectation") }
